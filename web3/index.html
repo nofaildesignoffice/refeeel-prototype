@@ -3667,7 +3667,9 @@ body.modal-open #scr-interest .ord-sub,
   /* 칸이 좁아진 만큼 글이 한 줄 더 내려갈 수 있다.
      설명 높이를 두 줄로 잡아 두면 넷의 바닥 줄이 같은 자리에 선다. */
   .prod-foot{padding-top:16px;}
-  .prod-body{padding:24px 24px 26px;}
+  /* 카드에 바탕색이 없다(--card-bg:transparent). 좌우를 띄우면 글만 그림보다 안으로 들어간다.
+     그래서 좌우는 0 이다 — 좁은 화면과 앱도 같다 */
+  .prod-body{padding:24px 0 26px;}
   .prod-name{font-size:18px;margin-top:9px;}
   .prod-desc{font-size:13px;margin-top:10px;min-height:42px;padding-bottom:4px;}
   .prod-price{font-size:16.5px;}
