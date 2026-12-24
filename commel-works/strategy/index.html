@@ -29,6 +29,23 @@ mark.pending-inline{background:var(--pending-bg);color:var(--ink);padding:2px 4p
 @media(max-width:1100px) and (min-width:761px){.pcf-operating{grid-template-columns:1fr;gap:10px}.pcf-arrow{transform:rotate(90deg)}.pcf-delivery{display:grid;grid-template-columns:1fr 60px 1fr;align-items:center}.pcf-support{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.pcf-operating{grid-template-columns:1fr;gap:10px}.pcf-arrow{transform:rotate(90deg)}.pcf-support{grid-template-columns:1fr}.pcf-support .pcf-node:last-child{grid-column:auto}.pcf-group-title{display:block}.pcf-group-title span{display:block;margin-top:5px}.pcf-node h4{font-size:17px}.pcf-node>small{font-size:11px}.pcf-overlay p{font-size:14px}.pcf-overlay b{font-size:12px}.research-status{padding:14px}.pcf-out{font-size:12px}.bp-row>div{font-size:14px}.blueprint{min-width:980px}.bp-header,.bp-row{grid-template-columns:125px repeat(4,minmax(0,1fr))}}
 @media print{.researched{break-inside:auto}.pcf-group,.pcf-node,.bp-row{break-inside:avoid}.pcf-operating{grid-template-columns:1fr 14px 1.1fr 14px 1fr 14px 1fr}.pcf-support{grid-template-columns:repeat(4,minmax(0,1fr))}.blueprint-scroll{overflow:visible}.blueprint{min-width:0}.bp-header,.bp-row{grid-template-columns:90px repeat(4,minmax(0,1fr))}.bp-row>div{font-size:8pt;padding:9px 7px}.bp-label{position:static}.pcf-node{padding:10px}.pcf-node h4{font-size:10pt}.pcf-overlay p{font-size:8pt}}
+
+/* Minimal navigation scrollbar aligned to the sidebar edge */
+.sidebar nav{scrollbar-color:rgba(36,39,30,.22) transparent}
+@media(min-width:761px){
+.sidebar nav{margin-right:-20px;padding-right:20px}
+}
+@media(min-width:761px) and (max-width:1100px){
+.sidebar nav{margin-right:-15px;padding-right:15px}
+}
+@supports selector(::-webkit-scrollbar){
+.sidebar nav{scrollbar-width:auto;scrollbar-color:auto}
+.sidebar nav::-webkit-scrollbar{width:3px;height:3px}
+.sidebar nav::-webkit-scrollbar-track{background:transparent}
+.sidebar nav::-webkit-scrollbar-thumb{background:rgba(36,39,30,.22);border-radius:3px}
+.sidebar nav::-webkit-scrollbar-thumb:hover{background:rgba(36,39,30,.38)}
+.sidebar nav::-webkit-scrollbar-button{display:none;width:0;height:0}
+}
 </style></head><body><a class="skip" href="#main">본문으로 이동</a><div aria-hidden="true" class="progress"></div><aside class="sidebar"><a class="brand" href="#main">COMMEL WORKS<i></i></a><div class="edition">BUSINESS PLAN &amp; STRATEGY</div><div class="nav-label">CONTENTS / 16 CHAPTERS</div><nav aria-label="문서 목차"><div class="nav-group">01 / 사업 기획</div><a href="#chapter-01"><span>01</span>사업 개요와 목표</a><a href="#chapter-02"><span>02</span>고객 문제와 사업 기회</a><a href="#chapter-03"><span>03</span>고객 구분과 객단가별 구매 구조</a><a href="#chapter-04"><span>04</span>가치 제안과 고객 적합성</a><div class="nav-group">02 / 사업 전략</div><a href="#chapter-05"><span>05</span>사업 전략과 포지셔닝</a><a href="#chapter-06"><span>06</span>비즈니스 모델과 가치 전달 구조</a><div class="nav-group">03 / 서비스·수익 설계</div><a href="#chapter-07"><span>07</span>서비스 체계와 구매 경로</a><a href="#chapter-08"><span>08</span>서비스별 기획과 완료 기준</a><a href="#chapter-09"><span>09</span>가격 전략과 수익모델</a><div class="nav-group">04 / 마케팅·영업</div><a href="#chapter-10"><span>10</span>브랜드와 마케팅 전략</a><a href="#chapter-11"><span>11</span>영업 전략과 고객 경험</a><div class="nav-group">05 / 운영·손익</div><a href="#chapter-12"><span>12</span>운영 계획과 조직 역할</a><a href="#chapter-13"><span>13</span>비용 구조와 손익 관리</a><div class="nav-group">06 / 검증·실행</div><a href="#chapter-14"><span>14</span>핵심 지표와 사업 검증</a><a href="#chapter-15"><span>15</span>실행 로드맵과 보완 과제</a><a href="#chapter-16"><span>16</span>린 캔버스와 자료 기준</a></nav><div class="rail-footer"><button class="print-button" type="button">인쇄 / PDF 저장 ↗</button><br/>v0.1 · 현재 정보 기반 초안 · 2026.12.23</div></aside><main id="main"><div class="topline"><span>코멜웍스 · 사업 개발 문서</span><span>DRAFT 0.1 / DECEMBER 2026</span></div><header class="hero"><div class="eyebrow">BUSINESS PLAN &amp; STRATEGY</div><h1>사업기획 및<br/>전략서<span>.</span></h1><div class="hero-meta">2026.12.23   /   v0.1   /   현재 정보로 정리한 사업 개발 초안</div><div class="intro">
 <p><strong>Business Strategy &amp; Execution · 비즈니스 전략 컨설팅 및 실행</strong></p>
 <p>사업의 다음 성장을 위해 무엇을 바꿀지 함께 정하고, 고객이 선택하는 판매 환경과 팀이 실행하는 업무 방식을 만듭니다.</p>
