@@ -509,7 +509,7 @@ body[data-nav="wide"] .screen.scr-out{display:none;}
   font-size:11px;font-weight:700;letter-spacing:-0.2px;color:#fff;
   background:rgba(0,0,0,0.60);}
 .has-img>i,.has-img>svg{display:none;}
-.img-ph i,.img-ph svg{width:22px;height:22px;color:var(--placeholder-icon);}
+.img-ph>i,.img-ph>svg{width:22px;height:22px;color:var(--placeholder-icon);}
 .chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--text-dark);background:var(--bg-white);border:1px solid var(--border-light);border-radius:999px;padding:7px 14px;cursor:pointer;}
 .chip.on{background:var(--brand);color:var(--brand-ink);border-color:var(--brand);}
 .chip i,.chip svg{width:13px;height:13px;}
@@ -528,15 +528,15 @@ body[data-nav="wide"] .screen.scr-out{display:none;}
    목록에서 요금제 이름을 읽게 만들지 않는다. 자물쇠가 없으면 그냥 열리는 코킷이다.
    ⚠ 값은 쓰지 않는다. 보이는 건 '지금 내 계정에서 열리는가' 뿐이다.
       그래야 앱 빌드에서도 같은 표시를 그대로 쓴다.
-   사진이 밝든 어둡든 보이도록 옅은 그늘을 깔고, 그 위에 유리 동그라미를 둔다 —
-   상단바의 알림 동그라미와 같은 유리다(--glass-bg · --glass-blur). */
+   사진이 밝든 어둡든 보이도록 옅은 그늘을 깔고, 그 위에 진한 회색 동그라미를 둔다.
+   자물쇠는 동그라미보다 한참 작게 두고 흰 선으로 그린다. */
 .kit-lock{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;
   border-radius:inherit;background:rgba(26,26,26,0.28);}
-.kit-lock-dot{width:36px;height:36px;border-radius:50%;
+.kit-lock-dot{width:34px;height:34px;border-radius:50%;
   display:flex;align-items:center;justify-content:center;
-  background:var(--glass-bg);border:1px solid var(--glass-line);
+  background:rgba(45,45,45,0.88);border:1px solid rgba(255,255,255,0.18);
   -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);}
-.kit-lock-dot i,.kit-lock-dot svg{width:16px;height:16px;color:var(--text-black);}
+.kit-lock-dot i,.kit-lock-dot svg{width:13px;height:13px;color:#fff;}
 /* 자리표시 그림과 자물쇠가 가운데에서 겹친다 — 잠겼으면 그림 쪽을 숨긴다 */
 .img-ph:has(.kit-lock)>i,.img-ph:has(.kit-lock)>svg{display:none;}
 .lock-badge i,.lock-badge svg{width:10px;height:10px;}
