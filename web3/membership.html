@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<!-- 눈금으로든 입력칸을 눌러서든 화면이 확대되지 않게 한다(리건, 2026-11-17) -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>멤버십 · COMMEL 웹 v3</title>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<!-- 멤버십  (Next.js: app/membership/page.tsx) -->
+<script>window.PAGE = "scr-price";</script>
+
+<div class="phone">
+
+<main class="stage">
+
+
+<!-- ══════════ 멤버십 (웹 전용) ══════════
+     ⚠ 앱 빌드에는 이 화면을 옮기지 않는다. 값과 결제를 앱 안에서 보이면
+        스토어의 리더 앱 조항에 걸린다. 파는 자리는 웹에만 둔다(리건, 2026-08-23).
+     ⚠ 크레딧(월 400 · 종합 300)은 아직 가설이다. 참고 문서에 그렇게 적혀 있다.
+        수가 정해지면 Plus 카드부터 고친다.
+     ⚠ 네이버플레이스 분석진단 리포트는 판매를 접는다 — 여기 넣지 않는다.
+     ⚠ 브랜딩 클래스는 앱 안에 시리즈로도 있다. 읽는 자리와 파는 자리가 다를 뿐
+        같은 물건이다. 이름을 하나로 맞춰 두었으니(리건, 2026-08-23) 갈리지 않게 볼 것. -->
+<section class="screen" id="scr-price">
+  <div class="gnb">
+    <i data-lucide="chevron-left" data-back></i>
+    <span class="gnb-title">멤버십</span>
+    <span class="gnb-side"></span>
+  </div>
+  <div class="scroll">
+
+    <div class="seg seg-top">
+      <span class="seg-ink"></span>
+      <button data-pseg="sub" class="on">코킷 구독</button>
+      <button data-pseg="store">코멜 시리즈</button>
+    </div>
+
+    <!-- ── 코킷 구독 ── -->
+    <div class="pseg-view on" id="pseg-sub">
+      <div class="sec">
+        <div class="price-lead">
+          <h3>먼저 읽어 보고 정하세요</h3>
+          <p>무료로도 충분히 읽힙니다. 더 필요해지는 순간에 올리면 됩니다.</p>
+        </div>
+
+        <div class="price-grid">
+          <div class="price-card">
+            <div class="pc-plan">무료</div>
+            <div class="pc-cost"><b>0</b><span>원</span></div>
+            <p class="pc-line">먼저 도움을 받아 보는 자리</p>
+            <ul class="pc-feat">
+              <li><i data-lucide="check"></i>무료로 열어 둔 코킷은 전문 열람</li>
+              <li><i data-lucide="check"></i>유료편은 앞 1~2문단까지</li>
+              <li><i data-lucide="check"></i>처음 추천받은 한 편은 전문 · 영구 소장</li>
+              <li><i data-lucide="check"></i>밑줄과 메모</li>
+              <li><i data-lucide="check"></i>오늘 피드와 알림</li>
+              <li><i data-lucide="check"></i>개인화 비즈니스 북 최초 1회</li>
+            </ul>
+            <button class="btn btn-secondary pc-btn" disabled>지금 쓰는 중</button>
+          </div>
+
+          <div class="price-card on">
+            <span class="pc-badge">가장 많이 고릅니다</span>
+            <div class="pc-plan">CO:KIT</div>
+            <div class="pc-cost"><b>9,900</b><span>원 / 월</span></div>
+            <p class="pc-line">필요한 기준을 계속 읽고, 기억하고, 다시 확인하는 멤버십</p>
+            <ul class="pc-feat">
+              <li><i data-lucide="check"></i><b>코킷 전편 열람</b></li>
+              <li><i data-lucide="check"></i>내 상황에 맞춘 오늘 피드</li>
+              <li><i data-lucide="check"></i>낙타AI 기본 사용량</li>
+              <li><i data-lucide="check"></i>밑줄 · 메모를 때맞춰 다시 만나기</li>
+              <li><i data-lucide="check"></i>따로 산 콘텐츠도 한자리에</li>
+              <li><i data-lucide="check"></i>비즈니스 북은 최초 1회 이후 별도 이용권</li>
+            </ul>
+            <button class="btn btn-primary pc-btn">구독하기</button>
+          </div>
+
+          <div class="price-card">
+            <div class="pc-plan">CO:KIT Plus</div>
+            <div class="pc-cost"><b>19,800</b><span>원 / 월</span></div>
+            <p class="pc-line">읽은 기준을 내 사업에 적용하고, 지금과 다음을 정리하는 멤버십</p>
+            <ul class="pc-feat">
+              <li><i data-lucide="check"></i><b>CO:KIT의 모든 것</b></li>
+              <li><i data-lucide="check"></i>낙타AI 확장 사용량</li>
+              <li><i data-lucide="check"></i>월 400크레딧<em>가설</em></li>
+              <li><i data-lucide="check"></i>종합 비즈니스 북 (300크레딧)<em>가설</em></li>
+              <li><i data-lucide="check"></i>남은 크레딧으로 후속 작업</li>
+              <li><i data-lucide="check"></i>기록이 쌓이면 다음 챕터 · 변화 비교</li>
+            </ul>
+            <button class="btn btn-secondary pc-btn">Plus 시작하기</button>
+          </div>
+        </div>
+
+        <p class="price-note"><b>크레딧으로 할 수 있는 일</b> — 지금 가장 큰 병목 하나 정리 · 비즈니스 북 한 챕터 업데이트 · 지난 7일 실행 점검 · 코킷 한 편을 내 사업에 옮긴 실행표 · 고민 하나에 대한 심층 답변<br>크레딧 수치는 아직 가설입니다. 확정되면 이 화면에서 먼저 알려 드립니다.</p>
+      </div>
+    </div>
+
+    <!-- ── 코멜 시리즈 ──
+         ⚠ 속이름은 store 다. series 로 바꾸면 코킷 묶음 쪽과 섞인다 —
+            scr-series · myseg-series · series-card 에서 말하는 시리즈는 '읽는 묶음' 이고
+            여기는 '파는 묶음' 이다. 겉이름만 같고 가리키는 것이 다르다. -->
+    <div class="pseg-view" id="pseg-store">
+      <div class="sec">
+        <div class="price-lead">
+          <h3>구독과 별개로 필요한 것</h3>
+          <p>한 번 갖추면 계속 쓰는 것들입니다.</p>
+        </div>
+
+        <div class="prod-grid">
+          <div class="prod-card" data-goclass>
+            <div class="img-ph"><i data-lucide="image"></i></div>
+            <div class="prod-body">
+              <span class="prod-kicker">클래스</span>
+              <p class="prod-name">브랜딩 클래스</p>
+              <p class="prod-desc">브랜드를 세우는 기준을 처음부터 끝까지 함께 짚는 수업.</p>
+              <div class="prod-foot">
+                <span class="prod-price">99,000<em>원</em></span>
+                <span class="prod-go">자세히 보기<i data-lucide="arrow-right"></i></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="prod-card" data-go="scr-price">
+            <div class="img-ph"><i data-lucide="image"></i></div>
+            <div class="prod-body">
+              <span class="prod-kicker">노션 템플릿</span>
+              <p class="prod-name">RE:노션</p>
+              <p class="prod-desc">콘텐츠와 데이터를 한 판에서 굴리는 노션 작업대.</p>
+              <div class="prod-foot">
+                <span class="prod-price">129,000<em>원</em></span>
+                <span class="prod-go">자세히 보기<i data-lucide="arrow-right"></i></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="prod-card" data-go="scr-price">
+            <div class="img-ph"><i data-lucide="image"></i></div>
+            <div class="prod-body">
+              <span class="prod-kicker">컨설팅</span>
+              <p class="prod-name">1:1 컨설팅</p>
+              <p class="prod-desc">지금 무엇이 막혀 있는지 같이 짚고, 다음에 할 일을 정합니다.</p>
+              <div class="prod-foot">
+                <span class="prod-price">479,000<em>원</em></span>
+                <span class="prod-go">자세히 보기<i data-lucide="arrow-right"></i></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="prod-card" data-go="scr-price">
+            <div class="img-ph"><i data-lucide="image"></i></div>
+            <div class="prod-body">
+              <span class="prod-kicker">가이드라인</span>
+              <p class="prod-name">브랜드 전략 가이드라인</p>
+              <p class="prod-desc">브랜드를 세우는 순서와 기준을 문서로 정리해 드립니다.</p>
+              <div class="prod-foot">
+                <span class="prod-price">4,800,000<em>원</em></span>
+                <span class="prod-go">자세히 보기<i data-lucide="arrow-right"></i></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- ⚠ 지금은 눌러도 제자리다. 각 상품의 랜딩페이지는 따로 기획해 붙인다(리건, 2026-08-23).
+             브랜딩 클래스만 이어 두었다(scr-lp-class). 나머지 셋은 만들 때
+             data-go 를 scr-lp-notion / scr-lp-consult / scr-lp-guide 로 바꾼다. -->
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 멤버십에도 하단 네비를 둔다(리건, 2026-08-23).
+       여기만 없어서 좁은 화면에서는 위 화살표가 유일한 출구였다.
+       ⚠ 멤버십은 하단 다섯 칸에 없는 화면이라 어느 것도 켜지 않는다. -->
+  <nav class="bottomnav">
+    <button class="nav-item" data-tab="scr-home"><i data-lucide="home"></i><span>홈</span></button>
+    <button class="nav-item" data-tab="scr-search"><i data-lucide="search"></i><span>검색</span></button>
+    <button class="nav-item" data-tab="scr-chat"><i data-lucide="message-circle"></i><span>낙타AI</span></button>
+    <button class="nav-item" data-tab="scr-library"><i data-lucide="lightbulb"></i><span>인사이트</span></button>
+    <button class="nav-item" data-tab="scr-my"><i data-lucide="user"></i><span>내 코킷</span></button>
+  </nav>
+</section>
+</main>
+
+</div><!-- /.phone -->
+
+<script src="assets/layout.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

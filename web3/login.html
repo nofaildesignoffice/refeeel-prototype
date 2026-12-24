@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<!-- 눈금으로든 입력칸을 눌러서든 화면이 확대되지 않게 한다(리건, 2026-11-17) -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>로그인·온보딩 · COMMEL 웹 v3</title>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<!-- 로그인·온보딩  (Next.js: app/login/page.tsx) -->
+<script>window.PAGE = "scr-login";</script>
+
+<div class="phone">
+
+<main class="stage">
+
+
+<!-- ══════════ 로그인 ══════════ -->
+<section class="screen" id="scr-login">
+  <!-- ⚠ 여기에 인라인 style 을 쓰지 않는다. 인라인은 CSS 를 이기므로
+       데스크톱에서 좌우로 나누는 display:grid 가 먹지 않는다. -->
+  <div class="scroll login-scroll">
+    <!-- 왼쪽은 그림 자리. 데스크톱에서만 보인다 -->
+    <div class="login-side"><div class="login-img"><i data-lucide="image"></i><span>이미지 영역</span></div></div>
+    <div class="login-wrap">
+      <div class="login-brand">
+        <div class="login-logo"><svg class="logo-mark" role="img" aria-label="commel"><use href="#logo-commel"/></svg></div>
+        <p>사업의 본질을 읽는 시간</p>
+      </div>
+      <!-- 넓은 화면에서는 이쪽이 브랜드 자리다. 문구와 문이 한 눈에 들어와야 한다 -->
+      <div class="login-copy">
+        <div class="login-side-logo"><svg class="logo-mark" role="img" aria-label="commel"><use href="#logo-commel"/></svg></div>
+        <p class="login-side-copy">사업의 본질을<br>읽는 시간</p>
+        <p class="login-side-sub">매주 한 편, 소상공인과 크리에이터를 위한 읽을거리</p>
+      </div>
+      <!-- 순서는 Google → Apple → 이메일. 영어권·한국 모두 이 셋이면 시작할 수 있다.
+           카카오는 한국 유입이 늘면, LINE 은 일본 진출 시 붙인다. -->
+      <button class="lbtn" data-go="scr-agree"><svg class="ico-brand" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>Google로 계속하기</button>
+      <button class="lbtn apple" data-go="scr-agree"><svg class="ico-brand ico-apple" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.53 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>Apple로 계속하기</button>
+      <button class="lbtn" data-go="scr-agree"><i data-lucide="mail"></i>이메일로 계속하기</button>
+      <p class="login-note">처음이시면 자동으로 가입돼요</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 약관 동의 (앱에서 가입할 때만) ══════════ -->
+<!-- ⚠ 이 화면은 한국 기준이다. 영어권에서는 체크박스를 이렇게 나열하지 않고
+     가입 버튼 아래 "By continuing, you agree to Terms and Privacy Policy" 한 줄로 처리하며,
+     마케팅 수신만 별도 체크로 받는다(GDPR). 연령 기준도 다르다 — 한국 14세 / EU 13~16세 / 미국 13세.
+     즉 지역에 따라 다른 화면이 필요하다. -->
+<section class="screen" id="scr-agree">
+  <div class="gnb">
+    <i data-lucide="chevron-left" data-back></i>
+    <span class="gnb-title">약관 동의</span>
+    <span class="gnb-side"></span>
+  </div>
+  <div class="scroll" style="display:flex;flex-direction:column;">
+    <div class="ob-head">
+      <h3>서비스 이용을 위해<br>동의가 필요해요</h3>
+      <p>선택 항목은 동의하지 않아도 이용할 수 있어요</p>
+    </div>
+    <div class="sec">
+      <label class="agree-all"><input type="checkbox"><span class="box"></span>전체 동의</label>
+      <div class="agree-list">
+        <label class="agree-row"><input type="checkbox"><span class="box"></span><span class="grow"><b class="req">(필수)</b> 만 14세 이상입니다</span></label>
+        <label class="agree-row"><input type="checkbox"><span class="box"></span><span class="grow"><b class="req">(필수)</b> 서비스 이용약관</span><i data-lucide="chevron-right"></i></label>
+        <label class="agree-row"><input type="checkbox"><span class="box"></span><span class="grow"><b class="req">(필수)</b> 개인정보 수집·이용</span><i data-lucide="chevron-right"></i></label>
+        <!-- 광고성 정보는 채널별로 나눠 받는다. 하나로 묶으면 '이메일은 싫은데 푸시는 좋다'는 사람이 통째로 끈다. -->
+        <label class="agree-row"><input type="checkbox"><span class="box"></span><span class="grow"><b>(선택)</b> 앱 푸시로 소식 받기</span><i data-lucide="chevron-right"></i></label>
+        <label class="agree-row"><input type="checkbox"><span class="box"></span><span class="grow"><b>(선택)</b> 이메일로 소식 받기</span><i data-lucide="chevron-right"></i></label>
+      </div>
+    </div>
+    <div class="ob-bottom">
+      <button class="btn btn-primary" style="width:100%" data-go="scr-ob1">동의하고 시작하기</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 온보딩 1: 하는 일 ══════════ -->
+<section class="screen" id="scr-ob1">
+  <div class="scroll" style="display:flex;flex-direction:column;">
+    <div class="ob-head">
+      <div class="ob-step"><span class="on"></span><span></span><span></span><span></span><span></span></div>
+      <h3>지금 어떤 일을<br>하고 계세요?</h3>
+      <p>하나만 선택해주세요 · 낙타AI와 맞춤 추천이 리건님의 상황을 이해하는 데 사용돼요</p>
+    </div>
+    <div class="sec">
+      <div class="chip-wrap single" style="gap:10px">
+        <span class="chip toggle on"><i data-lucide="store"></i>사업을 하고 있어요</span>
+        <span class="chip toggle"><i data-lucide="clapperboard"></i>크리에이터로 활동중이에요</span>
+        <span class="chip toggle"><i data-lucide="briefcase"></i>직장에 다니고 있어요</span>
+        <span class="chip toggle"><i data-lucide="lightbulb"></i>아직은 준비중이에요</span>
+      </div>
+    </div>
+    <div class="ob-bottom">
+      <button class="btn btn-primary" style="width:100%" data-go="scr-ob2">다음</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 온보딩 2: 분야 ══════════ -->
+<section class="screen" id="scr-ob2">
+  <div class="scroll" style="display:flex;flex-direction:column;">
+    <div class="ob-head">
+      <div class="ob-step"><span class="on"></span><span class="on"></span><span></span><span></span><span></span></div>
+      <h3>어떤 분야세요?</h3>
+      <p>하나만 선택해주세요</p>
+    </div>
+    <div class="sec">
+      <div class="chip-wrap single" style="gap:10px">
+        <span class="chip toggle on"><i data-lucide="coffee"></i>음식 · 카페</span>
+        <span class="chip toggle"><i data-lucide="sparkles"></i>뷰티 · 패션</span>
+        <span class="chip toggle"><i data-lucide="dumbbell"></i>건강 · 운동</span>
+        <span class="chip toggle"><i data-lucide="graduation-cap"></i>교육 · 컨설팅</span>
+        <span class="chip toggle"><i data-lucide="flame"></i>자기계발 · 동기부여</span>
+        <span class="chip toggle"><i data-lucide="sofa"></i>인테리어 · 공간</span>
+        <span class="chip toggle"><i data-lucide="paw-print"></i>반려동물</span>
+        <span class="chip toggle"><i data-lucide="baby"></i>육아 · 가족</span>
+        <span class="chip toggle"><i data-lucide="plane"></i>여행 · 취미</span>
+        <span class="chip toggle"><i data-lucide="trending-up"></i>비즈니스 · 재테크</span>
+        <span class="chip toggle"><i data-lucide="cpu"></i>IT · AI</span>
+        <span class="chip toggle"><i data-lucide="ellipsis"></i>기타</span>
+      </div>
+    </div>
+    <div class="ob-bottom">
+      <button class="btn btn-primary" style="width:100%" data-go="scr-ob3">다음</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 온보딩 3: 판매 장소 ══════════ -->
+<section class="screen" id="scr-ob3">
+  <div class="scroll" style="display:flex;flex-direction:column;">
+    <div class="ob-head">
+      <div class="ob-step"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></div>
+      <h3>주로 어디서<br>판매하세요?</h3>
+      <p>하나만 선택해주세요</p>
+    </div>
+    <div class="sec">
+      <div class="chip-wrap single" style="gap:10px">
+        <span class="chip toggle on"><i data-lucide="store"></i>주로 오프라인에서 (매장 · 현장)</span>
+        <span class="chip toggle"><i data-lucide="globe"></i>주로 온라인에서</span>
+        <span class="chip toggle"><i data-lucide="shuffle"></i>둘 다 해요</span>
+        <span class="chip toggle"><i data-lucide="lightbulb"></i>아직 준비 중이에요</span>
+      </div>
+    </div>
+    <div class="ob-bottom">
+      <button class="btn btn-primary" style="width:100%" data-go="scr-ob4">다음</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 온보딩 4: 고민 (핵심) ══════════ -->
+<section class="screen" id="scr-ob4">
+  <div class="scroll" style="display:flex;flex-direction:column;">
+    <div class="ob-head">
+      <div class="ob-step"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span></div>
+      <h3>지금 가장 큰 고민이<br>무엇인가요?</h3>
+      <p>최대 3개 · 선택한 고민에 맞는 코킷을 바로 골라드려요</p>
+    </div>
+    <div class="sec">
+      <div class="chip-wrap" data-max="3" style="gap:10px">
+        <span class="chip toggle"><i data-lucide="pencil-off"></i>뭘 올려야 할지 모르겠어요</span>
+        <span class="chip toggle on"><i data-lucide="eye-off"></i>올려도 반응이 없어요</span>
+        <span class="chip toggle on"><i data-lucide="trending-down"></i>팔로워는 있는데 매출이 안 돼요</span>
+        <span class="chip toggle"><i data-lucide="megaphone-off"></i>판매글 쓰는 게 부담스러워요</span>
+        <span class="chip toggle"><i data-lucide="palette"></i>우리 브랜드만의 색깔이 없어요</span>
+        <span class="chip toggle"><i data-lucide="brain"></i>고객 마음을 모르겠어요</span>
+        <span class="chip toggle"><i data-lucide="bot"></i>AI를 활용하고 싶어요</span>
+        <span class="chip toggle"><i data-lucide="search-x"></i>AI 검색 시대가 불안해요</span>
+        <span class="chip toggle"><i data-lucide="clock"></i>혼자 다 하느라 시간이 없어요</span>
+      </div>
+    </div>
+    <div class="ob-bottom">
+      <button class="btn btn-primary" style="width:100%" data-go="scr-ob5">다음</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 온보딩 5: 관심 주제 ══════════ -->
+<section class="screen" id="scr-ob5">
+  <div class="scroll" style="display:flex;flex-direction:column;">
+    <div class="ob-head">
+      <div class="ob-step"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span></div>
+      <h3>관심 있는 주제를<br>골라주세요</h3>
+      <p>최대 3개 · 고른 주제의 코킷을 먼저 보여드려요</p>
+    </div>
+    <div class="sec">
+      <div class="chip-wrap" data-max="3" style="gap:10px">
+        <span class="chip toggle on">콘텐츠</span>
+        <span class="chip toggle">카피·후킹</span>
+        <span class="chip toggle">브랜딩</span>
+        <span class="chip toggle">타겟·차별화</span>
+        <span class="chip toggle on">전환·매출</span>
+        <span class="chip toggle">소비자 심리</span>
+        <span class="chip toggle">SEO</span>
+        <span class="chip toggle">AEO·AI검색</span>
+        <span class="chip toggle">AI·프롬프트</span>
+        <span class="chip toggle">자동화</span>
+        <span class="chip toggle">데이터</span>
+        <span class="chip toggle">사업 성장</span>
+      </div>
+    </div>
+    <div class="ob-bottom">
+      <button class="btn btn-primary" style="width:100%" data-go="scr-ob6">다음</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 온보딩 6: 완료 — 첫 코킷 제시 ══════════ -->
+<section class="screen" id="scr-ob6">
+  <div class="scroll" style="display:flex;flex-direction:column;">
+    <div class="ob-head">
+      <h3>리건님을 위한<br>첫 코킷을 골라뒀어요</h3>
+      <p>고른 고민에 맞는 코킷부터 시작해보세요</p>
+    </div>
+    <div class="sec" style="display:flex;flex-direction:column;gap:12px">
+      <div class="card memo-card" data-go="scr-viewer">
+        <div class="reason"><i data-lucide="sparkles"></i>'올려도 반응이 없어요'를 고르셔서</div>
+        <div class="continue-num">CO:KIT 20</div>
+        <div class="continue-title" style="margin-bottom:0">이번 릴스도 실패했다…?</div>
+      </div>
+      <div class="card memo-card" data-go="scr-viewer">
+        <div class="reason"><i data-lucide="sparkles"></i>'매출이 안 돼요'를 고르셔서</div>
+        <div class="continue-num">CO:KIT 41</div>
+        <div class="continue-title" style="margin-bottom:0">팔지 않으면 팔리는 3단계 콘텐츠 퍼널</div>
+      </div>
+      <div class="card memo-card" data-go="scr-viewer">
+        <div class="reason"><i data-lucide="trophy"></i>사장님들이 가장 많이 완독한 코킷</div>
+        <div class="continue-num">CO:KIT 68</div>
+        <div class="continue-title" style="margin-bottom:0">한국인 욕구별 훅 템플릿 40개</div>
+      </div>
+    </div>
+    <div class="ob-bottom">
+      <button class="btn btn-primary" style="width:100%" data-go="scr-viewer">첫 코킷 읽기</button>
+      <p class="ob-skip" data-go="scr-home">홈으로</p>
+    </div>
+  </div>
+</section>
+</main>
+
+</div><!-- /.phone -->
+
+<script src="assets/layout.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

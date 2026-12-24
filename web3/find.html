@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<!-- 눈금으로든 입력칸을 눌러서든 화면이 확대되지 않게 한다(리건, 2026-11-17) -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>코킷 찾기 · COMMEL 웹 v3</title>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<!-- 코킷 찾기  (Next.js: app/find/page.tsx) -->
+<script>window.PAGE = "scr-search";</script>
+
+<div class="phone">
+
+<main class="stage">
+
+
+<!-- ══════════ 검색 (탐색 홈) ══════════ -->
+<section class="screen" id="scr-search">
+  <div class="topbar">
+    <span class="logo">검색</span>
+    <div class="topbar-right">
+      <button class="my-interest tb-mem" data-tab="scr-price"><i data-lucide="gem"></i>멤버십</button>
+      <span class="bell-wrap" data-go="scr-noti"><i data-lucide="bell"></i><span class="bell-dot"></span></span>
+    </div>
+  </div>
+  <!-- 검색 머리 — 인사이트 전환 띠와 같은 꼴이다(리건, 2026-11-09).
+       바탕은 비어 있고 알약과 검색바만 유리로 떠 있다. 유리는 뒤로 지나갈 것이 있어야 보이므로
+       스크롤 위에 띄우고, 그 높이만큼을 스크롤 안쪽 여백으로 돌려준다(JS 가 재서 알려 준다). -->
+  <!-- 스크롤러는 여기 하나다(리건, 2026-11-09) — 인사이트와 같은 꼴이다.
+       머리와 목록이 한 스크롤 안에 있어야 ① sticky 로 붙고 ② 유리 뒤로 카드가 지나간다.
+       밖에 띄워 두면 유리 뒤에 아무것도 없어서 그냥 흰색으로 보인다. -->
+  <div class="scroll sseg-scroll">
+  <div class="search-top">
+  <div class="seg seg-top">
+    <span class="seg-ink"></span>
+    <button data-sseg="find" class="on">검색하기</button>
+    <button data-sseg="browse">둘러보기</button>
+  </div>
+
+  <!-- 검색바: 스크롤 밖 고정 -->
+  <div class="search-anchor">
+    <div class="search-input plain" data-search="on"><i data-lucide="search"></i>키워드, 고민을 검색해보세요</div>
+    <div class="search-input filled"><i data-lucide="search"></i><span class="sq" data-default="릴스 조회수는 나오는데 매출이 안 늘어요">릴스 조회수는 나오는데 매출이 안 늘어요</span><i data-lucide="x" style="margin-left:auto" data-search="off"></i></div>
+  </div>
+  </div><!-- /.search-top -->
+
+  <!-- ── A. 검색하기 ── -->
+  <div class="sseg-view on" id="sseg-find">
+
+    <!-- ── 검색 결과 (검색 중 상태) ── -->
+    <div class="find-results">
+      <div class="sec" style="padding-top:14px;padding-bottom:10px">
+        <div class="ai-card">
+          <span class="ac-close"><i data-lucide="x"></i></span>
+          <div class="ac-head"><i data-lucide="message-circle"></i><b>원하는 코킷을 못 찾으시겠나요?</b></div>
+          <p>낙타AI에게 고민을 이야기하고 나에게 딱 맞는 코킷을 추천받아보세요.</p>
+          <button class="btn btn-secondary" data-tab="scr-chat">낙타AI에게 물어보기</button>
+        </div>
+      </div>
+
+      <!-- 검색 결과에도 둘러보기와 같은 컨트롤을 쓴다. 좁히는 어휘가 화면마다 달라지면 안 된다.
+           단, 태그 필터는 여기 없다 — 검색어가 이미 좁혔다. -->
+      <div class="browse-bar" style="padding-top:4px">
+        <label class="chkbox"><input type="checkbox" id="unread-find"><span class="sw"></span><span>읽지 않은 코킷만 보기</span></label>
+        <div class="view-toggle">
+          <button data-fview="list" class="on"><i data-lucide="list"></i></button>
+          <button data-fview="grid"><i data-lucide="layout-grid"></i></button>
+        </div>
+      </div>
+      <div class="browse-meta"><span class="off-unread">결과 30개</span><span class="on-unread">읽지 않은 결과 26개</span><span class="sort-btn" data-sort="find"><span class="sv">정확도순</span> <i data-lucide="chevron-down"></i></span></div>
+
+      <div class="find-view on" id="fview-list">
+      <div class="sec" style="padding-top:8px">
+        <div class="ex-row" data-go="scr-viewer">
+          <div class="ex-thumb"><i data-lucide="image"></i></div>
+          <div class="ex-body">
+            <div class="ex-num">CO:KIT 88</div>
+            <div class="ex-title">조회수는 수십만, 그런데 통장은 그대로</div>
+            <div class="ex-desc">…<mark>조회수</mark>는 알고리즘이 매긴 점수일 뿐, <mark>매출</mark>과는 다른 지표다…</div>
+            <div class="ex-tags"><span>인스타그램</span><span>전환·매출</span><span>콘텐츠</span></div>
+          </div>
+        </div>
+        <div class="ex-row" data-go="scr-viewer">
+          <div class="ex-thumb"><i data-lucide="image"></i></div>
+          <div class="ex-body">
+            <div class="ex-num">CO:KIT 49</div>
+            <div class="ex-title">요즘 전환이 잘 되는 릴스에는 ' '가 있다</div>
+            <div class="ex-desc">…같은 <mark>릴스</mark>인데 문의로 이어지는 것과 아닌 것의 한 끗…</div>
+            <div class="ex-tags"><span>릴스</span><span>전환·매출</span><span>콘텐츠</span></div>
+          </div>
+        </div>
+        <div class="ex-row read" data-go="scr-viewer">
+          <div class="ex-thumb"><i data-lucide="image"></i><span class="ex-read"><i data-lucide="check"></i></span></div>
+          <div class="ex-body">
+            <div class="ex-num">CO:KIT 03</div>
+            <div class="ex-title">노출이 매출이 되는 법: 콘텐츠 퍼널 3단계</div>
+            <div class="ex-desc">…노출이 <mark>매출</mark>이 되기까지, 고객이 거치는 8개의 접점…</div>
+            <div class="ex-tags"><span>전환·매출</span><span>콘텐츠</span><span>심화기획</span></div>
+          </div>
+        </div>
+        <div class="ex-row" data-go="scr-viewer">
+          <div class="ex-thumb"><i data-lucide="image"></i></div>
+          <div class="ex-body">
+            <div class="ex-num">CO:KIT 69</div>
+            <div class="ex-title">돈이 되는 릴스의 제 1법칙</div>
+            <div class="ex-desc">…<mark>릴스</mark>의 매체는 영상이다. 스펙이 아니라 장면을 먼저…</div>
+            <div class="ex-tags"><span>릴스</span><span>콘텐츠</span><span>전환·매출</span></div>
+          </div>
+        </div>
+        <div class="ex-row reading" data-go="scr-viewer">
+          <div class="ex-thumb"><i data-lucide="image"></i></div>
+          <div class="ex-body">
+            <div class="ex-num">CO:KIT 41</div>
+            <div class="ex-title">팔지 않으면 팔리는 3단계 콘텐츠 퍼널</div>
+            <div class="ex-desc">…2주, 2300만원. <mark>조회수</mark>가 아니라 채널별 역할 분리가…</div>
+            <div class="ex-tags"><span>인스타그램</span><span>전환·매출</span><span>콘텐츠</span></div>
+            <div class="prog-row" style="margin-top:8px"><div class="progress-bar"><div style="width:45%"></div></div><em>45%</em></div>
+          </div>
+        </div>
+        <div class="ex-row" data-go="scr-viewer">
+          <div class="ex-thumb"><i data-lucide="image"></i></div>
+          <div class="ex-body">
+            <div class="ex-num">CO:KIT 20</div>
+            <div class="ex-title">이번 릴스도 실패했다…?</div>
+            <div class="ex-desc">…<mark>릴스</mark> 한 편의 성패를 <mark>조회수</mark>로 판단하면 안 되는 이유…</div>
+            <div class="ex-tags"><span>인스타그램</span><span>릴스</span><span>브랜딩</span></div>
+          </div>
+        </div>
+        <div class="ex-row" data-go="scr-viewer">
+          <div class="ex-thumb"><i data-lucide="image"></i></div>
+          <div class="ex-body">
+            <div class="ex-num">CO:KIT 12</div>
+            <div class="ex-title">인스타에서 가장 빠르게 문의를 늘리는 방법</div>
+            <div class="ex-desc">…<mark>매출</mark> 직전 단계인 '문의'를 먼저 설계해야 하는 이유…</div>
+            <div class="ex-tags"><span>인스타그램</span><span>전환·매출</span><span>자동화</span></div>
+          </div>
+        </div>
+        <div class="ex-row read" data-go="scr-viewer">
+          <div class="ex-thumb"><i data-lucide="image"></i><span class="ex-read"><i data-lucide="check"></i></span></div>
+          <div class="ex-body">
+            <div class="ex-num">CO:KIT 08</div>
+            <div class="ex-title">구체성: 콘텐츠를 매출로 바꾸는 단 하나의 차이</div>
+            <div class="ex-desc">…같은 말을 해도 <mark>매출</mark>이 되는 문장은 숫자가 박혀 있다…</div>
+            <div class="ex-tags"><span>릴스</span><span>콘텐츠</span><span>전환·매출</span></div>
+          </div>
+        </div>
+        <div class="ex-row" data-go="scr-viewer">
+          <div class="ex-thumb"><i data-lucide="image"></i></div>
+          <div class="ex-body">
+            <div class="ex-num">CO:KIT 40</div>
+            <div class="ex-title">스크롤을 멈추게 만드는 3가지 원리</div>
+            <div class="ex-desc">…<mark>릴스</mark> 첫 1초에서 손가락이 멈추는 조건 3가지…</div>
+            <div class="ex-tags"><span>릴스</span><span>카피·후킹</span><span>콘텐츠</span></div>
+          </div>
+        </div>
+        <div class="ex-row" data-go="scr-viewer">
+          <div class="ex-thumb"><i data-lucide="image"></i></div>
+          <div class="ex-body">
+            <div class="ex-num">CO:KIT 84</div>
+            <div class="ex-title">잘 만든 영상이 아니라, 말하는 사람이 이긴다</div>
+            <div class="ex-desc">…<mark>릴스</mark> 퀄리티를 올려도 반응이 안 오는 진짜 이유…</div>
+            <div class="ex-tags"><span>릴스</span><span>콘텐츠</span><span>3분컷</span></div>
+          </div>
+        </div>
+        <div class="ex-row" data-go="scr-viewer">
+          <div class="ex-thumb"><i data-lucide="image"></i></div>
+          <div class="ex-body">
+            <div class="ex-num">CO:KIT 46</div>
+            <div class="ex-title">똑같은 말을 반복하는데, 전환율이 올라간다?</div>
+            <div class="ex-desc">…반복 노출이 <mark>매출</mark>로 바뀌는 심리적 임계점…</div>
+            <div class="ex-tags"><span>브랜딩</span><span>데이터</span><span>전환·매출</span></div>
+          </div>
+        </div>
+        <div class="ex-row" data-go="scr-viewer">
+          <div class="ex-thumb"><i data-lucide="image"></i></div>
+          <div class="ex-body">
+            <div class="ex-num">CO:KIT 61</div>
+            <div class="ex-title">돈 안 쓰고 SNS만으로 파는 법</div>
+            <div class="ex-desc">…광고비 0원으로 <mark>매출</mark>을 만드는 구조의 최소 조건…</div>
+            <div class="ex-tags"><span>인스타그램</span><span>전환·매출</span><span>브랜딩</span></div>
+          </div>
+        </div>
+        <div class="ex-row" data-go="scr-viewer">
+          <div class="ex-thumb"><i data-lucide="image"></i></div>
+          <div class="ex-body">
+            <div class="ex-num">CO:KIT 26</div>
+            <div class="ex-title">감이 아니라 데이터로 만드는 콘텐츠</div>
+            <div class="ex-desc">…<mark>조회수</mark> 말고 봐야 할 지표 4개와 수집하는 법…</div>
+            <div class="ex-tags"><span>인스타그램</span><span>데이터</span><span>콘텐츠</span></div>
+          </div>
+        </div>
+        <div class="ex-row" data-go="scr-viewer">
+          <div class="ex-thumb"><i data-lucide="image"></i></div>
+          <div class="ex-body">
+            <div class="ex-num">CO:KIT 28</div>
+            <div class="ex-title">쌓인 데이터에서 패턴 읽는 법</div>
+            <div class="ex-desc">…<mark>조회수</mark>가 터진 게시물과 팔린 게시물은 겹치지 않는다…</div>
+            <div class="ex-tags"><span>인스타그램</span><span>데이터</span><span>AI·프롬프트</span></div>
+          </div>
+        </div>
+        <div class="ex-row" data-go="scr-viewer">
+          <div class="ex-thumb"><i data-lucide="image"></i></div>
+          <div class="ex-body">
+            <div class="ex-num">CO:KIT 79</div>
+            <div class="ex-title">끌어들이는 콘텐츠는 F처럼, 사게 만드는 건 T가</div>
+            <div class="ex-desc">…모으는 글과 <mark>매출</mark>을 만드는 글은 문법이 다르다…</div>
+            <div class="ex-tags"><span>카피·후킹</span><span>소비자 심리</span><span>3분컷</span></div>
+          </div>
+        </div>
+        <div class="ex-row" data-go="scr-viewer">
+          <div class="ex-thumb"><i data-lucide="image"></i></div>
+          <div class="ex-body">
+            <div class="ex-num">CO:KIT 59</div>
+            <div class="ex-title">판매원처럼 보이기 싫은데, 내가 봐도 판매원 같다</div>
+            <div class="ex-desc">…파는 티 없이 <mark>매출</mark>로 이어지는 화법의 경계선…</div>
+            <div class="ex-tags"><span>인스타그램</span><span>브랜딩</span><span>전환·매출</span></div>
+          </div>
+        </div>
+        <div class="ex-row read" data-go="scr-viewer">
+          <div class="ex-thumb"><i data-lucide="image"></i><span class="ex-read"><i data-lucide="check"></i></span></div>
+          <div class="ex-body">
+            <div class="ex-num">CO:KIT 11</div>
+            <div class="ex-title">상담 10분 만에 1000만 원을 결제하는 이유</div>
+            <div class="ex-desc">…<mark>매출</mark>은 상담이 아니라 상담 전에 이미 결정된다…</div>
+            <div class="ex-tags"><span>전환·매출</span><span>소비자 심리</span><span>심화기획</span></div>
+          </div>
+        </div>
+        <div class="ex-row" data-go="scr-viewer">
+          <div class="ex-thumb"><i data-lucide="image"></i></div>
+          <div class="ex-body">
+            <div class="ex-num">CO:KIT 53</div>
+            <div class="ex-title">선택할 수밖에 없게 만드는, 마케팅 설계 4가지</div>
+            <div class="ex-desc">…고민 없이 결제되는 구조의 4가지 장치…</div>
+            <div class="ex-tags"><span>소비자 심리</span><span>전환·매출</span><span>심화기획</span></div>
+          </div>
+        </div>
+        <div class="ex-row reading" data-go="scr-viewer">
+          <div class="ex-thumb"><i data-lucide="image"></i></div>
+          <div class="ex-body">
+            <div class="ex-num">CO:KIT 68</div>
+            <div class="ex-title">한국인 욕구별 훅 템플릿 40개</div>
+            <div class="ex-desc">…<mark>릴스</mark> 첫 문장에 그대로 넣는 40개 빈칸 양식…</div>
+            <div class="ex-tags"><span>카피·후킹</span><span>소비자 심리</span><span>템플릿</span></div>
+            <div class="prog-row" style="margin-top:8px"><div class="progress-bar"><div style="width:62%"></div></div><em>62%</em></div>
+          </div>
+        </div>
+        <div class="ex-row" data-go="scr-viewer">
+          <div class="ex-thumb"><i data-lucide="image"></i></div>
+          <div class="ex-body">
+            <div class="ex-num">CO:KIT 24</div>
+            <div class="ex-title">낚시가 필요할 때</div>
+            <div class="ex-desc">…<mark>조회수</mark>만 끌고 오는 훅과 고객을 데려오는 훅의 차이…</div>
+            <div class="ex-tags"><span>릴스</span><span>카피·후킹</span><span>템플릿</span></div>
+          </div>
+        </div>
+        <div class="ex-row" data-go="scr-viewer">
+          <div class="ex-thumb"><i data-lucide="image"></i></div>
+          <div class="ex-body">
+            <div class="ex-num">CO:KIT 07</div>
+            <div class="ex-title">12억 팔린 상세페이지의 비밀</div>
+            <div class="ex-desc">…유입 다음 단계, <mark>매출</mark>이 실제로 일어나는 페이지 구조…</div>
+            <div class="ex-tags"><span>상세페이지</span><span>카피·후킹</span><span>전환·매출</span></div>
+          </div>
+        </div>
+        <div class="ex-row" data-go="scr-viewer">
+          <div class="ex-thumb"><i data-lucide="image"></i></div>
+          <div class="ex-body">
+            <div class="ex-num">CO:KIT 62</div>
+            <div class="ex-title">같은 사람의 두 계정, 사업으로 이어지거나 일기로 끝나거나</div>
+            <div class="ex-desc">…반응은 같은데 <mark>매출</mark>만 다른 두 계정의 결정적 차이…</div>
+            <div class="ex-tags"><span>인스타그램</span><span>콘텐츠</span><span>브랜딩</span></div>
+          </div>
+        </div>
+        <div class="ex-row" data-go="scr-viewer">
+          <div class="ex-thumb"><i data-lucide="image"></i></div>
+          <div class="ex-body">
+            <div class="ex-num">CO:KIT 22</div>
+            <div class="ex-title">콘텐츠 공식이 안 먹히는 진짜 이유</div>
+            <div class="ex-desc">…남의 공식을 그대로 써서 <mark>조회수</mark>만 남는 경우…</div>
+            <div class="ex-tags"><span>인스타그램</span><span>콘텐츠</span><span>카피·후킹</span></div>
+          </div>
+        </div>
+        <div class="ex-row" data-go="scr-viewer">
+          <div class="ex-thumb"><i data-lucide="image"></i></div>
+          <div class="ex-body">
+            <div class="ex-num">CO:KIT 38</div>
+            <div class="ex-title">2026 인스타그램, 규칙이 바뀌었다</div>
+            <div class="ex-desc">…<mark>조회수</mark> 중심 지표가 바뀌면서 달라진 운영 기준…</div>
+            <div class="ex-tags"><span>인스타그램</span><span>콘텐츠</span><span>심화기획</span></div>
+          </div>
+        </div>
+        <div class="ex-row" data-go="scr-viewer">
+          <div class="ex-thumb"><i data-lucide="image"></i></div>
+          <div class="ex-body">
+            <div class="ex-num">CO:KIT 09</div>
+            <div class="ex-title">릴스 편집이 100배 편해지는 방법</div>
+            <div class="ex-desc">…<mark>릴스</mark> 제작 시간을 줄이는 편집 워크플로우…</div>
+            <div class="ex-tags"><span>릴스</span><span>콘텐츠</span><span>3분컷</span></div>
+          </div>
+        </div>
+        <div class="ex-row read" data-go="scr-viewer">
+          <div class="ex-thumb"><i data-lucide="image"></i><span class="ex-read"><i data-lucide="check"></i></span></div>
+          <div class="ex-body">
+            <div class="ex-num">CO:KIT 17</div>
+            <div class="ex-title">릴스 음원, 이제 직접 만드세요</div>
+            <div class="ex-desc">…<mark>릴스</mark> 음원을 직접 만들어 저작권과 톤을 잡는 법…</div>
+            <div class="ex-tags"><span>릴스</span><span>AI·프롬프트</span><span>콘텐츠</span></div>
+          </div>
+        </div>
+        <div class="ex-row" data-go="scr-viewer">
+          <div class="ex-thumb"><i data-lucide="image"></i></div>
+          <div class="ex-body">
+            <div class="ex-num">CO:KIT 05</div>
+            <div class="ex-title">어떻게 제 마음을 아셨어요?</div>
+            <div class="ex-desc">…읽는 사람이 자기 얘기라고 느끼게 만드는 문장 설계…</div>
+            <div class="ex-tags"><span>소비자 심리</span><span>카피·후킹</span><span>심화기획</span></div>
+          </div>
+        </div>
+        <div class="ex-row" data-go="scr-viewer">
+          <div class="ex-thumb"><i data-lucide="image"></i></div>
+          <div class="ex-body">
+            <div class="ex-num">CO:KIT 30</div>
+            <div class="ex-title">사람들은 당신을 0.5초 만에 판단하고 결정한다</div>
+            <div class="ex-desc">…첫인상 0.5초가 이후 <mark>매출</mark>까지 끌고 가는 구조…</div>
+            <div class="ex-tags"><span>소비자 심리</span><span>브랜딩</span><span>심화기획</span></div>
+          </div>
+        </div>
+        <div class="ex-row" data-go="scr-viewer">
+          <div class="ex-thumb"><i data-lucide="image"></i></div>
+          <div class="ex-body">
+            <div class="ex-num">CO:KIT 87</div>
+            <div class="ex-title">95 대 5 법칙</div>
+            <div class="ex-desc">…지금 살 5%와 나중에 살 95%, <mark>매출</mark>은 어디서 나오나…</div>
+            <div class="ex-tags"><span>사업 성장</span><span>브랜딩</span><span>심화기획</span></div>
+          </div>
+        </div>
+        <div class="ex-row" data-go="scr-viewer">
+          <div class="ex-thumb"><i data-lucide="image"></i></div>
+          <div class="ex-body">
+            <div class="ex-num">CO:KIT 60</div>
+            <div class="ex-title">지금의 매출에서 한 단계 더 올라가고 싶어요</div>
+            <div class="ex-desc">…<mark>매출</mark>이 정체됐을 때 손대야 할 순서…</div>
+            <div class="ex-tags"><span>사업 성장</span><span>심화기획</span></div>
+          </div>
+        </div>
+      </div>
+      </div>
+
+      <div class="find-view" id="fview-grid">
+        <div class="sec" style="padding-top:8px"><div class="grid2">
+          <div class="gcard" data-go="scr-viewer"><div class="img-ph"><i data-lucide="image"></i></div><b>조회수는 수십만, 그런데 통장은 그대로</b><span>CO:KIT 88</span><div class="gc-tags"><span>릴스</span><span>전환·매출</span></div></div>
+          <div class="gcard" data-go="scr-viewer"><div class="img-ph"><i data-lucide="image"></i></div><b>요즘 전환이 잘 되는 릴스에는 ' '가 있다</b><span>CO:KIT 49</span><div class="gc-tags"><span>릴스</span><span>전환·매출</span></div></div>
+          <div class="gcard read" data-go="scr-viewer"><div class="img-ph"><i data-lucide="image"></i><span class="ex-read"><i data-lucide="check"></i></span></div><b>노출이 매출이 되는 법: 콘텐츠 퍼널 3단계</b><span>CO:KIT 03</span><div class="gc-tags"><span>전환·매출</span><span>콘텐츠</span></div></div>
+          <div class="gcard" data-go="scr-viewer"><div class="img-ph"><i data-lucide="image"></i></div><b>돈이 되는 릴스의 제 1법칙</b><span>CO:KIT 69</span><div class="gc-tags"><span>릴스</span><span>콘텐츠</span></div></div>
+          <div class="gcard reading" data-go="scr-viewer"><div class="img-ph"><i data-lucide="image"></i></div><b>팔지 않으면 팔리는 3단계 콘텐츠 퍼널</b><span>CO:KIT 41</span><div class="gc-tags"><span>인스타그램</span><span>전환·매출</span></div><div class="prog-row" style="margin-top:6px"><div class="progress-bar"><div style="width:45%"></div></div><em>45%</em></div></div>
+          <div class="gcard" data-go="scr-viewer"><div class="img-ph"><i data-lucide="image"></i></div><b>이번 릴스도 실패했다…?</b><span>CO:KIT 20</span><div class="gc-tags"><span>릴스</span><span>데이터</span></div></div>
+          <div class="gcard" data-go="scr-viewer"><div class="img-ph"><i data-lucide="image"></i></div><b>인스타에서 가장 빠르게 문의를 늘리는 방법</b><span>CO:KIT 12</span><div class="gc-tags"><span>인스타그램</span><span>전환·매출</span></div></div>
+          <div class="gcard read" data-go="scr-viewer"><div class="img-ph"><i data-lucide="image"></i><span class="ex-read"><i data-lucide="check"></i></span></div><b>구체성: 콘텐츠를 매출로 바꾸는 단 하나의 차이</b><span>CO:KIT 08</span><div class="gc-tags"><span>콘텐츠</span><span>카피·후킹</span></div></div>
+          <div class="gcard" data-go="scr-viewer"><div class="img-ph"><i data-lucide="image"></i></div><b>스크롤을 멈추게 만드는 3가지 원리</b><span>CO:KIT 40</span><div class="gc-tags"><span>릴스</span><span>카피·후킹</span></div></div>
+          <div class="gcard" data-go="scr-viewer"><div class="img-ph"><i data-lucide="image"></i></div><b>잘 만든 영상이 아니라, 말하는 사람이 이긴다</b><span>CO:KIT 84</span><div class="gc-tags"><span>릴스</span><span>브랜딩</span></div></div>
+          <div class="gcard" data-go="scr-viewer"><div class="img-ph"><i data-lucide="image"></i></div><b>똑같은 말을 반복하는데, 전환율이 올라간다?</b><span>CO:KIT 46</span><div class="gc-tags"><span>전환·매출</span><span>소비자 심리</span></div></div>
+          <div class="gcard" data-go="scr-viewer"><div class="img-ph"><i data-lucide="image"></i></div><b>돈 안 쓰고 SNS만으로 파는 법</b><span>CO:KIT 61</span><div class="gc-tags"><span>인스타그램</span><span>전환·매출</span></div></div>
+          <div class="gcard" data-go="scr-viewer"><div class="img-ph"><i data-lucide="image"></i></div><b>감이 아니라 데이터로 만드는 콘텐츠</b><span>CO:KIT 26</span><div class="gc-tags"><span>데이터</span><span>콘텐츠</span></div></div>
+          <div class="gcard" data-go="scr-viewer"><div class="img-ph"><i data-lucide="image"></i></div><b>쌓인 데이터에서 패턴 읽는 법</b><span>CO:KIT 28</span><div class="gc-tags"><span>데이터</span><span>심화기획</span></div></div>
+          <div class="gcard" data-go="scr-viewer"><div class="img-ph"><i data-lucide="image"></i></div><b>끌어들이는 콘텐츠는 F처럼, 사게 만드는 건 T가</b><span>CO:KIT 79</span><div class="gc-tags"><span>콘텐츠</span><span>전환·매출</span></div></div>
+          <div class="gcard" data-go="scr-viewer"><div class="img-ph"><i data-lucide="image"></i></div><b>판매원처럼 보이기 싫은데, 내가 봐도 판매원 같다</b><span>CO:KIT 59</span><div class="gc-tags"><span>전환·매출</span><span>브랜딩</span></div></div>
+          <div class="gcard read" data-go="scr-viewer"><div class="img-ph"><i data-lucide="image"></i><span class="ex-read"><i data-lucide="check"></i></span></div><b>상담 10분 만에 1000만 원을 결제하는 이유</b><span>CO:KIT 11</span><div class="gc-tags"><span>전환·매출</span><span>소비자 심리</span></div></div>
+          <div class="gcard" data-go="scr-viewer"><div class="img-ph"><i data-lucide="image"></i></div><b>선택할 수밖에 없게 만드는, 마케팅 설계 4가지</b><span>CO:KIT 53</span><div class="gc-tags"><span>전환·매출</span><span>타겟·차별화</span></div></div>
+          <div class="gcard reading" data-go="scr-viewer"><div class="img-ph"><i data-lucide="image"></i></div><b>한국인 욕구별 훅 템플릿 40개</b><span>CO:KIT 68</span><div class="gc-tags"><span>카피·후킹</span><span>템플릿</span></div><div class="prog-row" style="margin-top:6px"><div class="progress-bar"><div style="width:62%"></div></div><em>62%</em></div></div>
+          <div class="gcard" data-go="scr-viewer"><div class="img-ph"><i data-lucide="image"></i></div><b>낚시가 필요할 때</b><span>CO:KIT 24</span><div class="gc-tags"><span>카피·후킹</span><span>3분컷</span></div></div>
+          <div class="gcard" data-go="scr-viewer"><div class="img-ph"><i data-lucide="image"></i></div><b>12억 팔린 상세페이지의 비밀</b><span>CO:KIT 07</span><div class="gc-tags"><span>상세페이지</span><span>전환·매출</span></div></div>
+          <div class="gcard" data-go="scr-viewer"><div class="img-ph"><i data-lucide="image"></i></div><b>같은 사람의 두 계정, 사업으로 이어지거나 일기로 끝나거나</b><span>CO:KIT 62</span><div class="gc-tags"><span>인스타그램</span><span>브랜딩</span></div></div>
+          <div class="gcard" data-go="scr-viewer"><div class="img-ph"><i data-lucide="image"></i></div><b>콘텐츠 공식이 안 먹히는 진짜 이유</b><span>CO:KIT 22</span><div class="gc-tags"><span>콘텐츠</span><span>타겟·차별화</span></div></div>
+          <div class="gcard" data-go="scr-viewer"><div class="img-ph"><i data-lucide="image"></i></div><b>2026 인스타그램, 규칙이 바뀌었다</b><span>CO:KIT 38</span><div class="gc-tags"><span>인스타그램</span><span>데이터</span></div></div>
+          <div class="gcard" data-go="scr-viewer"><div class="img-ph"><i data-lucide="image"></i></div><b>릴스 편집이 100배 편해지는 방법</b><span>CO:KIT 09</span><div class="gc-tags"><span>릴스</span><span>템플릿</span></div></div>
+          <div class="gcard read" data-go="scr-viewer"><div class="img-ph"><i data-lucide="image"></i><span class="ex-read"><i data-lucide="check"></i></span></div><b>릴스 음원, 이제 직접 만드세요</b><span>CO:KIT 17</span><div class="gc-tags"><span>릴스</span><span>AI·프롬프트</span></div></div>
+          <div class="gcard" data-go="scr-viewer"><div class="img-ph"><i data-lucide="image"></i></div><b>어떻게 제 마음을 아셨어요?</b><span>CO:KIT 05</span><div class="gc-tags"><span>소비자 심리</span><span>카피·후킹</span></div></div>
+          <div class="gcard" data-go="scr-viewer"><div class="img-ph"><i data-lucide="image"></i></div><b>사람들은 당신을 0.5초 만에 판단하고 결정한다</b><span>CO:KIT 30</span><div class="gc-tags"><span>소비자 심리</span><span>브랜딩</span></div></div>
+          <div class="gcard" data-go="scr-viewer"><div class="img-ph"><i data-lucide="image"></i></div><b>95 대 5 법칙</b><span>CO:KIT 87</span><div class="gc-tags"><span>사업 성장</span><span>브랜딩</span></div></div>
+          <div class="gcard" data-go="scr-viewer"><div class="img-ph"><i data-lucide="image"></i></div><b>지금의 매출에서 한 단계 더 올라가고 싶어요</b><span>CO:KIT 60</span><div class="gc-tags"><span>사업 성장</span><span>전환·매출</span></div></div>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- ── 기본 상태 ── -->
+    <div class="find-default">
+
+    <div class="sec" style="padding-top:18px">
+      <div class="sec-head"><span class="sec-title">시리즈</span><span class="sec-more" data-go="scr-series">전체보기</span></div>
+      <div class="hscroll" data-auto data-grid2>
+        <div class="card hcard" data-goclass>
+          <div class="img-ph"><i data-lucide="image"></i></div>
+          <div class="hcard-body">
+            <div class="hcard-num">SERIES</div>
+            <div class="hcard-title">브랜딩 클래스</div>
+            <div class="continue-meta"><span>9개 회차</span></div>
+          </div>
+        </div>
+        <div class="card hcard" data-go="scr-series">
+          <div class="img-ph"><i data-lucide="image"></i></div>
+          <div class="hcard-body">
+            <div class="hcard-num">SERIES</div>
+            <div class="hcard-title">RE:노션</div>
+            <div class="continue-meta"><span>노션 템플릿</span></div>
+          </div>
+        </div>
+        <div class="card hcard" data-go="scr-series">
+          <div class="img-ph"><i data-lucide="image"></i></div>
+          <div class="hcard-body">
+            <div class="hcard-num">SERIES</div>
+            <div class="hcard-title">1:1 컨설팅</div>
+            <div class="continue-meta"><span>1:1 진행</span></div>
+          </div>
+        </div>
+        <div class="card hcard" data-go="scr-series">
+          <div class="img-ph"><i data-lucide="image"></i></div>
+          <div class="hcard-body">
+            <div class="hcard-num">SERIES</div>
+            <div class="hcard-title">브랜드 전략 가이드라인</div>
+            <div class="continue-meta"><span>맞춤 제작</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec alt">
+      <div class="sec-head"><span class="sec-title">이번 주 인기 TOP</span></div>
+      <div class="rank-row" data-go="scr-viewer"><div class="img-ph"><i data-lucide="image"></i></div><div class="rank-body"><span class="rank-badge r1">TOP 1</span><div class="rank-title">한국인 욕구별 훅 템플릿 40개</div><div class="rank-meta">CO:KIT 68</div></div></div>
+      <div class="rank-row" data-go="scr-viewer"><div class="img-ph"><i data-lucide="image"></i></div><div class="rank-body"><span class="rank-badge r2">TOP 2</span><div class="rank-title">팔지 않으면 팔리는 3단계 콘텐츠 퍼널</div><div class="rank-meta">CO:KIT 41</div></div></div>
+      <div class="rank-row" data-go="scr-viewer"><div class="img-ph"><i data-lucide="image"></i></div><div class="rank-body"><span class="rank-badge r3">TOP 3</span><div class="rank-title">2026년 네이버 플레이스, 리뷰 많아도 밀리는 이유</div><div class="rank-meta">CO:KIT 55</div></div></div>
+    </div>
+
+    </div><!-- /find-default -->
+
+  </div>
+
+  <!-- ── B. 둘러보기 ── -->
+  <div class="sseg-view" id="sseg-browse">
+
+    <!-- 채널은 셋 중 하나가 아니라 콘텐츠·카피·후킹에 딸린 축이다(리건, 2026-08-19).
+         나란히 늘어놓으면 '채널별로 잘 만드는 법'을 파는 서비스로 읽힌다.
+         그래서 주제를 먼저 묻고, 채널이 걸리는 주제를 고른 사람에게만 펼친다. -->
+    <div class="sec" style="padding-bottom:0">
+      <p class="tag-label">주제</p>
+      <div class="chip-wrap" id="f-topic">
+        <span class="chip toggle">콘텐츠 <em>31</em></span><span class="chip toggle">카피·후킹 <em>20</em></span><span class="chip toggle">브랜딩 <em>24</em></span><span class="chip toggle">타겟·차별화 <em>14</em></span><span class="chip toggle">전환·매출 <em>19</em></span><span class="chip toggle">소비자 심리 <em>15</em></span><span class="chip toggle">SEO <em>3</em></span><span class="chip toggle">AEO·AI검색 <em>6</em></span><span class="chip toggle">AI·프롬프트 <em>16</em></span><span class="chip toggle">자동화 <em>9</em></span><span class="chip toggle">데이터 <em>13</em></span><span class="chip toggle">사업 성장 <em>4</em></span>
+      </div>
+      <p class="tag-label">유형</p>
+      <div class="chip-wrap">
+        <span class="chip toggle">3분컷 <em>15</em></span><span class="chip toggle">심화기획 <em>51</em></span><span class="chip toggle">템플릿 <em>19</em></span><span class="chip toggle">책 요약 <em>4</em></span>
+      </div>
+      <div class="ch-fold" id="ch-fold">
+        <p class="tag-label">채널</p>
+        <div class="chip-wrap" id="f-channel">
+          <span class="chip toggle">인스타그램 <em>20</em></span><span class="chip toggle">릴스 <em>9</em></span><span class="chip toggle">블로그 <em>3</em></span><span class="chip toggle">네이버 플레이스 <em>2</em></span><span class="chip toggle">상세페이지 <em>1</em></span>
+        </div>
+      </div>
+      <p class="ch-note" id="ch-note"><i data-lucide="info"></i>주제를 고르시면 그 주제를 다룬 채널로 더 좁힐 수 있어요</p>
+    </div>
+
+    <div class="browse-bar">
+      <label class="chkbox"><input type="checkbox" id="unread-browse"><span class="sw"></span><span>읽지 않은 코킷만 보기</span></label>
+      <div class="view-toggle">
+        <button data-view="list" class="on"><i data-lucide="list"></i></button>
+        <button data-view="grid"><i data-lucide="layout-grid"></i></button>
+      </div>
+    </div>
+
+    <div class="browse-meta"><span class="bcount">89개</span><span class="sort-btn" data-sort="browse"><span class="sv">최신순</span> <i data-lucide="chevron-down"></i></span></div>
+    <div class="empty-msg" id="browse-empty">고른 조건에 맞는 코킷이 없어요.<br>태그를 하나 빼고 다시 보세요.</div>
+
+    <!-- 리스트형 -->
+    <div class="sec browse-view on" id="view-list" style="padding-top:4px"></div>
+
+    <div class="sec browse-view" id="view-grid" style="padding-top:4px"><div class="grid2"></div></div>
+  </div>
+  </div><!-- /.sseg-scroll -->
+  <nav class="bottomnav">
+    <button class="nav-item" data-tab="scr-home"><i data-lucide="home"></i><span>홈</span></button>
+    <button class="nav-item on" data-tab="scr-search"><i data-lucide="search"></i><span>검색</span></button>
+    <button class="nav-item" data-tab="scr-chat"><i data-lucide="message-circle"></i><span>낙타AI</span></button>
+    <button class="nav-item" data-tab="scr-library"><i data-lucide="lightbulb"></i><span>인사이트</span></button>
+    <button class="nav-item" data-tab="scr-my"><i data-lucide="user"></i><span>내 코킷</span></button>
+  </nav>
+</section>
+
+<!-- ══════════ 시리즈 상세 (허브) ══════════ -->
+<section class="screen" id="scr-series">
+  <div class="gnb">
+    <i data-lucide="chevron-left" data-back></i>
+    <span class="gnb-title">시리즈</span>
+    <span class="gnb-side"></span>
+  </div>
+  <div class="scroll">
+
+    <div class="series-hero">
+      <p class="sh-label">Series · 9 Chapters</p>
+      <h3>브랜딩 클래스</h3>
+      <p>마케팅의 순서부터 가이드라인까지, 브랜딩의 전 과정을 순서대로 배우는 커리큘럼.</p>
+    </div>
+
+    <div class="series-prog">
+      <div class="sp-txt"><b>내 진행률</b><span>9개 중 3개 완독</span></div>
+      <div class="progress-bar" style="height:6px"><div style="width:33%"></div></div>
+    </div>
+
+    <div>
+      <div class="ep-row" data-go="scr-viewer"><div class="ep-status done"><i data-lucide="check"></i></div><div class="ep-body"><div class="ep-title">01. 마케팅의 순서</div><div class="ep-meta">완독 · 8/2</div></div></div>
+      <div class="ep-row" data-go="scr-viewer"><div class="ep-status done"><i data-lucide="check"></i></div><div class="ep-body"><div class="ep-title">02. 정체성</div><div class="ep-meta">완독 · 8/4</div></div></div>
+      <div class="ep-row" data-go="scr-viewer"><div class="ep-status done"><i data-lucide="check"></i></div><div class="ep-body"><div class="ep-title">03. 고객 정의</div><div class="ep-meta">완독 · 8/6</div></div></div>
+      <div class="ep-row" style="background:var(--bg-light)" data-go="scr-viewer">
+        <div class="ep-status"><i data-lucide="book-open"></i></div>
+        <div class="ep-body"><div class="ep-title">04. 포지셔닝</div><div class="ep-meta">읽는 중 · 20%</div></div>
+        <button class="btn btn-primary" style="padding:8px 14px;font-size:12px" data-go="scr-viewer">이어서</button>
+      </div>
+      <div class="ep-row" data-go="scr-viewer"><div class="ep-status"><i data-lucide="lock"></i></div><div class="ep-body"><div class="ep-title">05. 차별화</div><div class="ep-meta">미시작</div></div></div>
+      <div class="ep-row" data-go="scr-viewer"><div class="ep-status"><i data-lucide="lock"></i></div><div class="ep-body"><div class="ep-title">06. 메시지</div><div class="ep-meta">미시작</div></div></div>
+      <div class="ep-row" data-go="scr-viewer"><div class="ep-status"><i data-lucide="lock"></i></div><div class="ep-body"><div class="ep-title">07. 차별화 실전</div><div class="ep-meta">미시작</div></div></div>
+      <div class="ep-row" data-go="scr-viewer"><div class="ep-status"><i data-lucide="lock"></i></div><div class="ep-body"><div class="ep-title">08. 채널 전략</div><div class="ep-meta">미시작</div></div></div>
+      <div class="ep-row" data-go="scr-viewer"><div class="ep-status"><i data-lucide="lock"></i></div><div class="ep-body"><div class="ep-title">09. 가이드라인</div><div class="ep-meta">미시작</div></div></div>
+    </div>
+
+  </div>
+</section>
+</main>
+
+</div><!-- /.phone -->
+
+<script src="assets/layout.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

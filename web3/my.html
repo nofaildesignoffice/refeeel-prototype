@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<!-- 눈금으로든 입력칸을 눌러서든 화면이 확대되지 않게 한다(리건, 2026-11-17) -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>내 코킷 · COMMEL 웹 v3</title>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<!-- 내 코킷  (Next.js: app/my/page.tsx) -->
+<script>window.PAGE = "scr-my";</script>
+
+<div class="phone">
+
+<main class="stage">
+
+
+<!-- ══════════ 내 코킷 (구 마이페이지) ══════════ -->
+<section class="screen" id="scr-my">
+  <div class="gnb">
+    <span class="gnb-side"></span>
+    <span class="gnb-title">내 코킷</span>
+    <span class="gnb-side" data-go="scr-settings"><i data-lucide="settings"></i></span>
+  </div>
+  <div class="scroll">
+
+    <div class="my-profile">
+      <div class="avatar-lg"><img class="avatar-img" alt="" src="data:image/jpeg;base64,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"></div>
+      <div class="my-info">
+        <div class="my-nameline">
+          <span class="my-name">리건</span>
+          <span class="my-state">구독중</span>
+        </div>
+        <div class="my-acct"><span class="my-oauth">G</span>rigeon@gmail.com</div>
+      </div>
+      <!-- 설정은 데스크톱에서만 여기 붙는다. 좁은 화면에서는 위 상단바의 톱니가 그 자리다 -->
+      <div class="my-actions">
+        <button class="my-interest" data-go="scr-interest"><i data-lucide="tag"></i>관심사</button>
+        <button class="my-interest my-setting" data-go="scr-settings"><i data-lucide="settings"></i>설정</button>
+        <!-- 좁은 화면 전용. 넓은 화면에서는 위 네비의 '멤버십' 이 그 자리다 -->
+        <button class="my-interest my-mem" data-tab="scr-price"><i data-lucide="gem"></i>멤버십</button>
+      </div>
+    </div>
+
+    <!-- 지표 타일 4개(완독·읽은 시간·이번 달 기록·연속 읽기)는 삭제했다(리건, 2026-08-15).
+         북극성 지표를 유저 화면에 그대로 되비춘 것이라 유저가 볼 이유가 없었다.
+         '기록을 다시 만나게 하는' 지표는 인사이트 탭에서 따로 기획한다.
+
+         이어읽기 진입점도 홈 상단 한 곳으로 모은다.
+         여기 또 두면 '읽는 중' 세그먼트 첫 줄과 같은 카드가 두 번 보인다. -->
+    <!-- 코킷과 시리즈는 세는 단위가 다르다(리건, 2026-08-19).
+         코킷은 한 편씩 읽고 끝나지만 시리즈는 여러 편을 이어 듣는 묶음이라
+         '읽는 중·완독·저장'이라는 축이 애초에 걸리지 않는다. 그래서 축을 하나 위로 올렸다. -->
+    <div class="my-segbar">
+      <div class="seg">
+        <span class="seg-ink"></span>
+        <button data-myseg="kit" class="on">코킷</button>
+        <button data-myseg="series">시리즈</button>
+      </div>
+    </div>
+
+    <div class="myseg-view on" id="myseg-kit">
+    <div class="seg2">
+      <button data-bseg="v1-reading" class="on">읽는 중 5</button>
+      <button data-bseg="v1-done">완독 12</button>
+      <button data-bseg="v1-saved">저장 12</button>
+    </div>
+    <div class="bseg-view on" id="bseg-v1-reading">
+      <div class="sec" style="display:flex;flex-direction:column;gap:10px">
+        <div class="card continue-card" data-go="scr-viewer">
+          <div class="img-ph"><i data-lucide="image"></i></div>
+          <div class="continue-body">
+            <div class="continue-num">CO:KIT 68</div>
+            <div class="continue-title">한국인 욕구별 훅 템플릿 40개</div>
+            <div class="progress-bar"><div style="width:62%"></div></div>
+            <div class="continue-meta"><span>62%</span><span>3일 전</span></div>
+          </div>
+          <i data-lucide="chevron-right" style="width:18px;height:18px;color:var(--text-muted)"></i>
+        </div>
+        <div class="card continue-card" data-go="scr-viewer">
+          <div class="img-ph"><i data-lucide="image"></i></div>
+          <div class="continue-body">
+            <div class="continue-num">CO:KIT 51</div>
+            <div class="continue-title">뇌는 왜 이야기에 속는가</div>
+            <div class="progress-bar"><div style="width:28%"></div></div>
+            <div class="continue-meta"><span>28%</span><span>5일 전</span></div>
+          </div>
+          <i data-lucide="chevron-right" style="width:18px;height:18px;color:var(--text-muted)"></i>
+        </div>
+        <div class="card continue-card" data-go="scr-viewer">
+          <div class="img-ph"><i data-lucide="image"></i></div>
+          <div class="continue-body">
+            <div class="continue-num">CO:KIT 82</div>
+            <div class="continue-title">마케팅에서 할 말이 없는 게 아니라, 있는데 모르는 것</div>
+            <div class="progress-bar"><div style="width:9%"></div></div>
+            <div class="continue-meta"><span>9%</span><span>1주 전</span></div>
+          </div>
+          <i data-lucide="chevron-right" style="width:18px;height:18px;color:var(--text-muted)"></i>
+        </div>
+        <div class="card continue-card" data-go="scr-viewer">
+          <div class="img-ph"><i data-lucide="image"></i></div>
+          <div class="continue-body">
+            <div class="continue-num">CO:KIT 34</div>
+            <div class="continue-title">AI 검색에서 내 브랜드가 추천되게 만드는 법</div>
+            <div class="progress-bar"><div style="width:3%"></div></div>
+            <div class="continue-meta"><span>3%</span><span>2주 전</span></div>
+          </div>
+          <i data-lucide="chevron-right" style="width:18px;height:18px;color:var(--text-muted)"></i>
+        </div>
+        <!-- ↓↓ 임시 — 스크롤 시험용 열 장(리건, 2026-11-10). 시험 끝나면 통째로 지운다 ↓↓ -->
+        <div class="card continue-card" data-go="scr-viewer">
+          <div class="img-ph"><i data-lucide="image"></i></div>
+          <div class="continue-body">
+            <div class="continue-num">CO:KIT 41</div>
+            <div class="continue-title">팔지 않으면 팔리는 3단계 콘텐츠 퍼널</div>
+            <div class="progress-bar"><div style="width:47%"></div></div>
+            <div class="continue-meta"><span>47%</span><span>2주 전</span></div>
+          </div>
+          <i data-lucide="chevron-right" style="width:18px;height:18px;color:var(--text-muted)"></i>
+        </div>
+        <div class="card continue-card" data-go="scr-viewer">
+          <div class="img-ph"><i data-lucide="image"></i></div>
+          <div class="continue-body">
+            <div class="continue-num">CO:KIT 15</div>
+            <div class="continue-title">사업자의 인스타 프로필 설정법</div>
+            <div class="progress-bar"><div style="width:71%"></div></div>
+            <div class="continue-meta"><span>71%</span><span>2주 전</span></div>
+          </div>
+          <i data-lucide="chevron-right" style="width:18px;height:18px;color:var(--text-muted)"></i>
+        </div>
+        <div class="card continue-card" data-go="scr-viewer">
+          <div class="img-ph"><i data-lucide="image"></i></div>
+          <div class="continue-body">
+            <div class="continue-num">CO:KIT 57</div>
+            <div class="continue-title">빼는 게 먼저, 더하는 게 나중</div>
+            <div class="progress-bar"><div style="width:18%"></div></div>
+            <div class="continue-meta"><span>18%</span><span>3주 전</span></div>
+          </div>
+          <i data-lucide="chevron-right" style="width:18px;height:18px;color:var(--text-muted)"></i>
+        </div>
+        <div class="card continue-card" data-go="scr-viewer">
+          <div class="img-ph"><i data-lucide="image"></i></div>
+          <div class="continue-body">
+            <div class="continue-num">CO:KIT 45</div>
+            <div class="continue-title">'OO 하면 떠오르는 브랜드'가 되는 법</div>
+            <div class="progress-bar"><div style="width:55%"></div></div>
+            <div class="continue-meta"><span>55%</span><span>3주 전</span></div>
+          </div>
+          <i data-lucide="chevron-right" style="width:18px;height:18px;color:var(--text-muted)"></i>
+        </div>
+        <div class="card continue-card" data-go="scr-viewer">
+          <div class="img-ph"><i data-lucide="image"></i></div>
+          <div class="continue-body">
+            <div class="continue-num">CO:KIT 55</div>
+            <div class="continue-title">2026년 네이버 플레이스, 리뷰 많아도 밀리는 이유</div>
+            <div class="progress-bar"><div style="width:6%"></div></div>
+            <div class="continue-meta"><span>6%</span><span>3주 전</span></div>
+          </div>
+          <i data-lucide="chevron-right" style="width:18px;height:18px;color:var(--text-muted)"></i>
+        </div>
+        <div class="card continue-card" data-go="scr-viewer">
+          <div class="img-ph"><i data-lucide="image"></i></div>
+          <div class="continue-body">
+            <div class="continue-num">CO:KIT 66</div>
+            <div class="continue-title">터지는 콘텐츠와 바이럴 — 『컨테이저스』</div>
+            <div class="progress-bar"><div style="width:84%"></div></div>
+            <div class="continue-meta"><span>84%</span><span>4주 전</span></div>
+          </div>
+          <i data-lucide="chevron-right" style="width:18px;height:18px;color:var(--text-muted)"></i>
+        </div>
+        <div class="card continue-card" data-go="scr-viewer">
+          <div class="img-ph"><i data-lucide="image"></i></div>
+          <div class="continue-body">
+            <div class="continue-num">CO:KIT 76</div>
+            <div class="continue-title">전문가일수록 절대 쓰면 안 되는 말</div>
+            <div class="progress-bar"><div style="width:33%"></div></div>
+            <div class="continue-meta"><span>33%</span><span>4주 전</span></div>
+          </div>
+          <i data-lucide="chevron-right" style="width:18px;height:18px;color:var(--text-muted)"></i>
+        </div>
+        <div class="card continue-card" data-go="scr-viewer">
+          <div class="img-ph"><i data-lucide="image"></i></div>
+          <div class="continue-body">
+            <div class="continue-num">CO:KIT 84</div>
+            <div class="continue-title">잘 만든 영상이 아니라, 말하는 사람이 이긴다</div>
+            <div class="progress-bar"><div style="width:12%"></div></div>
+            <div class="continue-meta"><span>12%</span><span>1개월 전</span></div>
+          </div>
+          <i data-lucide="chevron-right" style="width:18px;height:18px;color:var(--text-muted)"></i>
+        </div>
+        <div class="card continue-card" data-go="scr-viewer">
+          <div class="img-ph"><i data-lucide="image"></i></div>
+          <div class="continue-body">
+            <div class="continue-num">CO:KIT 88</div>
+            <div class="continue-title">조회수는 수십만, 그런데 통장은 그대로</div>
+            <div class="progress-bar"><div style="width:60%"></div></div>
+            <div class="continue-meta"><span>60%</span><span>1개월 전</span></div>
+          </div>
+          <i data-lucide="chevron-right" style="width:18px;height:18px;color:var(--text-muted)"></i>
+        </div>
+        <div class="card continue-card" data-go="scr-viewer">
+          <div class="img-ph"><i data-lucide="image"></i></div>
+          <div class="continue-body">
+            <div class="continue-num">CO:KIT 03</div>
+            <div class="continue-title">노출이 매출이 되는 법: 콘텐츠 퍼널 3단계</div>
+            <div class="progress-bar"><div style="width:25%"></div></div>
+            <div class="continue-meta"><span>25%</span><span>2개월 전</span></div>
+          </div>
+          <i data-lucide="chevron-right" style="width:18px;height:18px;color:var(--text-muted)"></i>
+        </div>
+        <!-- ↑↑ 임시 끝 ↑↑ -->
+      </div>
+    </div>
+    <!-- 완독 — 다 읽은 건 '언제 읽었나'가 유일한 단서라 날짜를 번호 옆에 붙인다. -->
+    <div class="bseg-view" id="bseg-v1-done">
+      <div class="sec">
+        <div class="grid2">
+          <div class="gcard" data-go="scr-viewer"><div class="img-ph"><i data-lucide="image"></i></div><b>잘 만든 영상이 아니라, 말하는 사람이 이긴다</b><span>CO:KIT 84 · 2일 전</span></div>
+          <div class="gcard" data-go="scr-viewer"><div class="img-ph"><i data-lucide="image"></i></div><b>전문가일수록 절대 쓰면 안 되는 말</b><span>CO:KIT 76 · 5일 전</span></div>
+          <div class="gcard" data-go="scr-viewer"><div class="img-ph"><i data-lucide="image"></i></div><b>터지는 콘텐츠와 바이럴 — 『컨테이저스』</b><span>CO:KIT 66 · 1주 전</span></div>
+          <div class="gcard" data-go="scr-viewer"><div class="img-ph"><i data-lucide="image"></i></div><b>빼는 게 먼저, 더하는 게 나중</b><span>CO:KIT 57 · 1주 전</span></div>
+          <div class="gcard" data-go="scr-viewer"><div class="img-ph"><i data-lucide="image"></i></div><b>'OO 하면 떠오르는 브랜드'가 되는 법</b><span>CO:KIT 45 · 2주 전</span></div>
+          <div class="gcard" data-go="scr-viewer"><div class="img-ph"><i data-lucide="image"></i></div><b>사람들은 당신을 0.5초 만에 판단하고 결정한다</b><span>CO:KIT 30 · 3주 전</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="bseg-view" id="bseg-v1-saved">
+      <div class="sec">
+        <div class="grid2">
+          <div class="gcard" data-go="scr-viewer"><div class="img-ph"><i data-lucide="image"></i></div><b>한국인 욕구별 훅 템플릿 40개</b><span>CO:KIT 68</span></div>
+          <div class="gcard" data-go="scr-viewer"><div class="img-ph"><i data-lucide="image"></i></div><b>빼는 게 먼저, 더하는 게 나중</b><span>CO:KIT 57</span></div>
+          <div class="gcard" data-go="scr-viewer"><div class="img-ph"><i data-lucide="image"></i></div><b>AI 검색에서 내 브랜드가 추천되게 만드는 법</b><span>CO:KIT 34</span></div>
+          <div class="gcard" data-go="scr-viewer"><div class="img-ph"><i data-lucide="image"></i></div><b>사업자의 인스타 프로필 설정법</b><span>CO:KIT 15</span></div>
+        </div>
+      </div>
+    </div>
+    </div><!-- /#myseg-kit -->
+
+    <div class="myseg-view" id="myseg-series">
+      <div class="sec" style="display:flex;flex-direction:column;gap:10px">
+        <div class="card series-card" data-go="scr-series">
+          <div class="img-ph"><i data-lucide="image"></i></div>
+          <div class="series-body">
+            <div class="series-title">브랜딩 클래스</div>
+            <div class="series-meta">9개 중 3개 완독</div>
+            <div class="progress-bar"><div style="width:33%"></div></div>
+          </div>
+          <button class="btn btn-primary" style="padding:8px 12px;font-size:12px" data-go="scr-series">이어서</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <nav class="bottomnav">
+    <button class="nav-item" data-tab="scr-home"><i data-lucide="home"></i><span>홈</span></button>
+    <button class="nav-item" data-tab="scr-search"><i data-lucide="search"></i><span>검색</span></button>
+    <button class="nav-item" data-tab="scr-chat"><i data-lucide="message-circle"></i><span>낙타AI</span></button>
+    <button class="nav-item" data-tab="scr-library"><i data-lucide="lightbulb"></i><span>인사이트</span></button>
+    <button class="nav-item on" data-tab="scr-my"><i data-lucide="user"></i><span>내 코킷</span></button>
+  </nav>
+</section>
+
+<!-- ══════════ 이용내역 (웹 전용) ══════════
+     ⚠ 앱 빌드에는 이 화면을 넣지 않는다. 결제·가격을 노출하면 스토어 리더 앱 조항에 걸린다.
+        앱에서는 설정의 '이용내역' 이 웹으로 빠지는 외부 링크로 남는다.
+     ⚠ 금액과 날짜는 화면 확인용 더미다. 실제로는 결제 서버에서 내려온다. -->
+<section class="screen" id="scr-orders">
+  <div class="gnb">
+    <i data-lucide="chevron-left" data-back></i>
+    <span class="gnb-title">이용내역</span>
+    <span class="gnb-side"></span>
+  </div>
+  <div class="scroll">
+
+    <div class="set-group">구독</div>
+    <div class="ord-sub">
+      <div class="ord-sub-top">
+        <div>
+          <b>COMMEL 구독</b>
+          <em>매주 새 코킷과 지난 편 전부</em>
+        </div>
+        <span class="ord-badge on">이용 중</span>
+      </div>
+      <div class="ord-sub-row"><span>결제 금액</span><b>월 9,900원</b></div>
+      <div class="ord-sub-row"><span>다음 결제일</span><b>2026. 09. 08</b></div>
+      <div class="ord-sub-row"><span>결제 수단</span><b>신한카드 ···· 4821</b></div>
+      <button class="btn btn-secondary" style="width:100%;margin-top:16px" data-go="scr-sub">구독 관리</button>
+    </div>
+
+    <div class="set-group">구매한 것</div>
+    <div class="set-list">
+      <div class="set-row ord-row">
+        <span class="grow">
+          <b>브랜딩 클래스</b>
+          <em>2026. 07. 12 결제 · 9개 회차</em>
+        </span>
+        <span class="ord-price">330,000원</span>
+        <span class="ord-badge">이용 중</span>
+      </div>
+      <div class="set-row ord-row">
+        <span class="grow">
+          <b>1:1 컨설팅 60분</b>
+          <em>2026. 06. 03 결제 · 06. 11 진행</em>
+        </span>
+        <span class="ord-price">150,000원</span>
+        <span class="ord-badge done">완료</span>
+      </div>
+      <div class="set-row ord-row">
+        <span class="grow">
+          <b>브랜드 콘텐츠 가이드라인</b>
+          <em>2026. 05. 20 결제 · PDF 42쪽</em>
+        </span>
+        <span class="ord-price">89,000원</span>
+        <span class="ord-badge">받기</span>
+      </div>
+    </div>
+    <p class="set-note">영수증과 세금계산서는 문의하기로 요청해 주세요.</p>
+
+  </div>
+</section>
+
+<!-- ══════════ 구독 관리 (웹 전용) ══════════
+     ⚠ 앱 빌드에는 넣지 않는다. 결제·해지 경로를 앱에 노출하면 스토어 리더 앱 조항에 걸린다. -->
+<section class="screen" id="scr-sub">
+  <div class="gnb">
+    <i data-lucide="chevron-left" data-back></i>
+    <span class="gnb-title">구독 관리</span>
+    <span class="gnb-side"></span>
+  </div>
+  <div class="scroll">
+    <div class="ord-sub" style="margin-top:20px">
+      <div class="ord-sub-top">
+        <div>
+          <b>COMMEL 구독</b>
+          <em>2026. 03. 08 시작 · 6개월째</em>
+        </div>
+        <span class="ord-badge on">이용 중</span>
+      </div>
+      <div class="ord-sub-row"><span>결제 금액</span><b>월 9,900원</b></div>
+      <div class="ord-sub-row"><span>다음 결제일</span><b>2026. 09. 08</b></div>
+    </div>
+
+    <div class="set-group">결제</div>
+    <div class="set-list">
+      <div class="set-row" data-go="scr-pay"><span class="grow"><b>결제 수단</b><em>신한카드 ···· 4821</em></span><i data-lucide="chevron-right"></i></div>
+      <div class="set-row" data-go="scr-orders"><span class="grow"><b>결제 내역</b></span><i data-lucide="chevron-right"></i></div>
+    </div>
+
+    <div class="set-group">구독</div>
+    <div class="set-list">
+      <div class="set-row" data-go="scr-unsub"><span class="grow"><b>구독 해지</b></span><i data-lucide="chevron-right"></i></div>
+    </div>
+    <p class="set-note">해지하셔도 다음 결제일 전까지는 그대로 읽으실 수 있어요.</p>
+  </div>
+</section>
+
+<!-- ══════════ 결제 수단 (웹 전용) ══════════
+     ⚠ 카드번호를 직접 받는 화면은 만들지 않는다. 카드 등록은 결제사 창에서 끝낸다 —
+        우리 화면에서 카드번호를 받으면 그 순간부터 PCI-DSS 범위에 들어간다. -->
+<section class="screen" id="scr-pay">
+  <div class="gnb">
+    <i data-lucide="chevron-left" data-back></i>
+    <span class="gnb-title">결제 수단</span>
+    <span class="gnb-side"></span>
+  </div>
+  <div class="scroll">
+    <div class="set-group">등록된 카드</div>
+    <div class="set-list">
+      <label class="set-row pick"><input type="radio" name="card" checked><span class="grow"><b>신한카드 ···· 4821</b><em>기본 결제 수단</em></span><i data-lucide="check"></i></label>
+      <label class="set-row pick"><input type="radio" name="card"><span class="grow"><b>국민카드 ···· 9033</b></span><i data-lucide="check"></i></label>
+    </div>
+    <div class="set-btn">
+      <button class="btn btn-secondary" style="width:100%"><i data-lucide="plus"></i>카드 추가</button>
+    </div>
+    <p class="set-note">카드 정보는 결제대행사가 보관하고 코멜은 저장하지 않아요.<br>카드 추가는 결제사 창에서 진행돼요.</p>
+  </div>
+</section>
+
+<!-- ══════════ 구독 해지 (웹 전용) ══════════
+     탈퇴와 다르다는 걸 분명히 한다 — 기록은 남는다. 이걸 안 적으면 해지를 못 누른다. -->
+<section class="screen" id="scr-unsub">
+  <div class="gnb">
+    <i data-lucide="chevron-left" data-back></i>
+    <span class="gnb-title">구독 해지</span>
+    <span class="gnb-side"></span>
+  </div>
+  <div class="scroll">
+    <div class="leave-hd"><h3>구독을 멈추시겠어요?</h3></div>
+
+    <!-- ── 그동안 쌓으신 것(리건, 2026-08-22) ──
+         숫자만 세면 남의 통계처럼 읽힌다. 실제로 그은 문장과 적은 메모를 한 조각씩 같이 보여야
+         '내 것' 이 된다.
+         ⚠ 여기까지가 선이다. 죄책감을 주는 문구를 얹거나 해지 버튼을 작게·흐리게 만들지 않는다.
+            사실을 보여 주는 것과 못 나가게 붙드는 것은 다르다. -->
+    <div class="keep-box">
+      <p class="keep-hd">지금까지 이만큼 읽으셨어요</p>
+    <div class="keep-nums">
+      <div><b>17</b><span>읽은 코킷</span></div>
+      <div><b>12</b><span>완독</span></div>
+      <div><b>10</b><span>밑줄</span></div>
+      <div><b>6</b><span>메모</span></div>
+      <div><b>12</b><span>저장</span></div>
+    </div>
+    <div class="keep-peek">
+      <div class="keep-q">사람들은 너무 팔고 싶은 사람에게 아무것도 사고 싶지 않습니다.<span>CO:KIT 41</span></div>
+      <div class="keep-m"><i data-lucide="pen-line"></i><p>내 피드 9칸이 전부 오픈 안내랑 후기다. 파는 계정으로 보이고 있었네.</p></div>
+    </div>
+      <p class="keep-foot"><i data-lucide="check"></i>해지하셔도 이 기록은 그대로 남아요.</p>
+    </div>
+
+    <div class="set-note" style="padding-top:10px">해지하시면 이렇게 돼요.</div>
+    <ul class="lose">
+      <li><i data-lucide="calendar-check"></i><b>2026년 9월 7일</b>까지는 그대로 읽으실 수 있어요</li>
+      <li><i data-lucide="lock"></i>9월 8일부터 지난 편과 새 편을 볼 수 없어요</li>
+      <li><i data-lucide="highlighter"></i>밑줄 <b>10개</b>와 메모 <b>6개</b>는 그대로 남아요</li>
+      <li><i data-lucide="rotate-ccw"></i>언제든 다시 구독하면 이어서 읽을 수 있어요</li>
+    </ul>
+
+    <div class="fld" style="padding-top:22px">
+      <label>멈추시는 이유를 알려주세요 (선택)</label>
+      <div class="chip-wrap single" style="gap:8px">
+        <span class="chip toggle">읽을 시간이 없어요</span>
+        <span class="chip toggle">생각보다 안 읽게 돼요</span>
+        <span class="chip toggle">내용이 제 상황과 안 맞아요</span>
+        <span class="chip toggle">가격이 부담돼요</span>
+        <span class="chip toggle">잠시 쉬어가려고요</span>
+        <span class="chip toggle">그 밖에</span>
+      </div>
+    </div>
+    <div class="fld">
+      <textarea class="ta" style="min-height:96px" placeholder="더 하고 싶은 말씀이 있다면 적어주세요."></textarea>
+    </div>
+  </div>
+  <div class="ed-bottom">
+    <button class="btn btn-danger" style="width:100%" data-open="sheet-unsub">구독 해지하기</button>
+  </div>
+</section>
+
+<!-- ══════════ 해지 완료 (웹 전용) ══════════ -->
+<section class="screen" id="scr-unsub-done">
+  <div class="gnb">
+    <span class="gnb-side"></span>
+    <span class="gnb-title"></span>
+    <span class="gnb-side"></span>
+  </div>
+  <div class="scroll" style="display:flex;flex-direction:column">
+    <div class="done-wrap">
+      <div class="done-ic"><i data-lucide="check"></i></div>
+      <h3>구독이 멈췄어요</h3>
+      <p><b>2026년 9월 7일</b>까지는 그대로 읽으실 수 있어요.<br>남기신 밑줄과 메모는 그대로 있어요.</p>
+    </div>
+    <div class="done-bottom">
+      <button class="btn btn-secondary" style="width:100%" data-go="scr-orders">확인</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 설정 (내 코킷 ⚙) ══════════ -->
+<!-- ══════════ 관심사 수정 ══════════ -->
+<section class="screen" id="scr-interest">
+  <div class="gnb">
+    <span class="gnb-side"><i data-lucide="chevron-left" data-back></i></span>
+    <span class="gnb-title">관심사</span>
+    <span class="gnb-side"></span>
+  </div>
+  <div class="scroll">
+    <div class="sec">
+      <div class="sec-head"><span class="sec-title">관심 있는 주제</span><span class="sec-more">최대 3개</span></div>
+      <div class="chip-wrap" data-max="3" style="gap:10px">
+        <span class="chip toggle on">콘텐츠</span>
+        <span class="chip toggle">카피·후킹</span>
+        <span class="chip toggle">브랜딩</span>
+        <span class="chip toggle">타겟·차별화</span>
+        <span class="chip toggle on">전환·매출</span>
+        <span class="chip toggle">소비자 심리</span>
+        <span class="chip toggle">SEO</span>
+        <span class="chip toggle">AEO·AI검색</span>
+        <span class="chip toggle">AI·프롬프트</span>
+        <span class="chip toggle">자동화</span>
+        <span class="chip toggle">데이터</span>
+        <span class="chip toggle">사업 성장</span>
+      </div>
+    </div>
+    <div class="ed-div"></div>
+    <div class="sec">
+      <div class="sec-head"><span class="sec-title">요즘 가장 큰 고민</span><span class="sec-more">최대 3개</span></div>
+      <div class="chip-wrap" data-max="3" style="gap:10px">
+        <span class="chip toggle"><i data-lucide="pencil-off"></i>뭘 올려야 할지 모르겠어요</span>
+        <span class="chip toggle on"><i data-lucide="eye-off"></i>올려도 반응이 없어요</span>
+        <span class="chip toggle on"><i data-lucide="trending-down"></i>팔로워는 있는데 매출이 안 돼요</span>
+        <span class="chip toggle"><i data-lucide="megaphone-off"></i>판매글 쓰는 게 부담스러워요</span>
+        <span class="chip toggle"><i data-lucide="palette"></i>우리 브랜드만의 색깔이 없어요</span>
+        <span class="chip toggle"><i data-lucide="brain"></i>고객 마음을 모르겠어요</span>
+        <span class="chip toggle"><i data-lucide="bot"></i>AI를 활용하고 싶어요</span>
+        <span class="chip toggle"><i data-lucide="search-x"></i>AI 검색 시대가 불안해요</span>
+        <span class="chip toggle"><i data-lucide="clock"></i>혼자 다 하느라 시간이 없어요</span>
+      </div>
+    </div>
+    <div class="ed-div"></div>
+    <div class="sec">
+      <div class="sec-head"><span class="sec-title">하는 일</span></div>
+      <div class="chip-wrap single" style="gap:10px">
+        <span class="chip toggle on"><i data-lucide="store"></i>사업을 하고 있어요</span>
+        <span class="chip toggle"><i data-lucide="clapperboard"></i>크리에이터로 활동중이에요</span>
+        <span class="chip toggle"><i data-lucide="briefcase"></i>직장에 다니고 있어요</span>
+        <span class="chip toggle"><i data-lucide="lightbulb"></i>아직은 준비중이에요</span>
+      </div>
+    </div>
+    <div class="ed-div"></div>
+    <div class="sec">
+      <div class="sec-head"><span class="sec-title">분야</span></div>
+      <div class="chip-wrap single" style="gap:10px">
+        <span class="chip toggle on"><i data-lucide="coffee"></i>음식 · 카페</span>
+        <span class="chip toggle"><i data-lucide="sparkles"></i>뷰티 · 패션</span>
+        <span class="chip toggle"><i data-lucide="dumbbell"></i>건강 · 운동</span>
+        <span class="chip toggle"><i data-lucide="graduation-cap"></i>교육 · 컨설팅</span>
+        <span class="chip toggle"><i data-lucide="flame"></i>자기계발 · 동기부여</span>
+        <span class="chip toggle"><i data-lucide="sofa"></i>인테리어 · 공간</span>
+        <span class="chip toggle"><i data-lucide="paw-print"></i>반려동물</span>
+        <span class="chip toggle"><i data-lucide="baby"></i>육아 · 가족</span>
+        <span class="chip toggle"><i data-lucide="plane"></i>여행 · 취미</span>
+        <span class="chip toggle"><i data-lucide="trending-up"></i>비즈니스 · 재테크</span>
+        <span class="chip toggle"><i data-lucide="cpu"></i>IT · AI</span>
+        <span class="chip toggle"><i data-lucide="ellipsis"></i>기타</span>
+      </div>
+    </div>
+    <div class="ed-div"></div>
+    <div class="sec">
+      <div class="sec-head"><span class="sec-title">판매하는 곳</span></div>
+      <div class="chip-wrap single" style="gap:10px">
+        <span class="chip toggle on"><i data-lucide="store"></i>주로 오프라인에서 (매장 · 현장)</span>
+        <span class="chip toggle"><i data-lucide="globe"></i>주로 온라인에서</span>
+        <span class="chip toggle"><i data-lucide="shuffle"></i>둘 다 해요</span>
+        <span class="chip toggle"><i data-lucide="lightbulb"></i>아직 준비 중이에요</span>
+      </div>
+    </div>
+    <div class="ed-div"></div>
+    <p class="ed-note">여기서 고친 내용은 홈 추천과 낙타AI 답변에 바로 반영돼요.<br>사업이 달라지면 언제든 다시 고쳐주세요.</p>
+  </div>
+  <div class="ed-bottom">
+    <button class="btn btn-primary" style="width:100%" data-back>저장하기</button>
+  </div>
+</section>
+
+
+<!-- ══════════ 알림 설정 ══════════
+     ⚠ 광고성 정보(마케팅) 수신은 서비스 알림과 반드시 갈라 둔다. 정보통신망법 제50조:
+        광고성 정보는 사전 동의가 있어야 하고, 21~08시 야간 발송은 그와 별도로 또 동의를 받아야 한다.
+        동의·철회 처리 결과는 통지 의무가 있어 화면 아래에 안내를 붙였다.
+     ⚠ 서비스 알림(발행·이어읽기·답변)은 광고가 아니라 계약 이행 안내라 동의 대상이 아니다.
+        그래도 끌 수 있어야 한다 — 못 끄는 알림이 있으면 앱 알림을 통째로 꺼버린다.
+     ⚠ 설명에서 시각과 주기를 뺐다(리건, 2026-08-19). 발행 시각은 아직 안 정해졌고,
+        이어 읽기도 다음 날 한 번인지 하루·일주일·한 달로 세 번인지 미정이며,
+        다시 만나기의 '2주' 도 정한 적이 없다. 화면에 숫자를 써 두면 그게 사양이 되어 버린다 —
+        정해지지 않은 것은 무엇을 알려주는지만 쓰고, 언제는 비워 둔다.
+        푸시알림 기획에서 셋 다 확정되면 이 줄들에 주기를 다시 채운다. -->
+<section class="screen" id="scr-notiset">
+  <div class="gnb">
+    <i data-lucide="chevron-left" data-back></i>
+    <span class="gnb-title">알림 설정</span>
+    <span class="gnb-side"></span>
+  </div>
+  <div class="scroll">
+    <div class="set-group">서비스 알림</div>
+    <div class="set-list">
+      <label class="set-row"><span class="grow"><b>새 코킷 발행</b><em>새 코킷이 올라오면</em></span><span class="chkbox"><input type="checkbox" checked><span class="sw"></span></span></label>
+      <label class="set-row"><span class="grow"><b>이어 읽기</b><em>읽다 만 코킷이 있으면</em></span><span class="chkbox"><input type="checkbox" checked><span class="sw"></span></span></label>
+      <label class="set-row"><span class="grow"><b>내 기록 다시 만나기</b><em>남겨둔 밑줄과 메모를 다시 꺼내드려요</em></span><span class="chkbox"><input type="checkbox" checked><span class="sw"></span></span></label>
+      <label class="set-row"><span class="grow"><b>낙타AI 답변</b><em>물어본 내용에 답이 오면</em></span><span class="chkbox"><input type="checkbox" checked><span class="sw"></span></span></label>
+    </div>
+
+    <div class="set-group">마케팅 정보 수신 (선택)</div>
+    <div class="set-list">
+      <label class="set-row"><span class="grow"><b>앱 푸시</b><em>2026.08.18 동의함</em></span><span class="chkbox"><input type="checkbox" checked><span class="sw"></span></span></label>
+      <label class="set-row"><span class="grow"><b>이메일</b><em>2026.08.18 동의 안 함</em></span><span class="chkbox"><input type="checkbox"><span class="sw"></span></span></label>
+      <label class="set-row"><span class="grow"><b>야간 수신 (21시~08시)</b><em>광고성 알림을 밤에도 받을지</em></span><span class="chkbox"><input type="checkbox"><span class="sw"></span></span></label>
+    </div>
+    <p class="set-note">마케팅 정보 수신을 켜거나 끄면 처리 결과를 알림으로 알려드려요.</p>
+
+    <div class="set-group">기기 설정</div>
+    <div class="set-list">
+      <div class="set-row"><span class="grow"><b>기기 알림 권한</b><em>지금 허용됨</em></span><i data-lucide="external-link"></i></div>
+    </div>
+    <p class="set-note">기기에서 코멜 알림을 끄면 위 설정과 관계없이 아무 알림도 오지 않아요.</p>
+  </div>
+</section>
+
+<!-- ══════════ 언어 ══════════
+     글로벌은 한국 버전 완료 후다(리건). 화면은 지금 만들어 두되 English 는 잠가 뒀다 —
+     자리를 비워 두면 나중에 붙일 때 설정 구조를 다시 흔들게 된다. -->
+<section class="screen" id="scr-lang">
+  <div class="gnb">
+    <i data-lucide="chevron-left" data-back></i>
+    <span class="gnb-title">언어</span>
+    <span class="gnb-side"></span>
+  </div>
+  <div class="scroll">
+    <div class="set-list" style="border-top:none">
+      <label class="set-row pick"><input type="radio" name="lang" checked><span class="grow"><b>한국어</b></span><i data-lucide="check"></i></label>
+      <label class="set-row pick off"><input type="radio" name="lang" disabled><span class="grow"><b>English</b></span><span class="tail">준비 중</span></label>
+    </div>
+    <p class="set-note">앱을 다시 열면 바뀐 언어로 보여요.</p>
+    <p class="set-note">코킷 본문은 지금 한국어로만 제공돼요. 영어판은 준비되는 대로 알려드릴게요.</p>
+  </div>
+</section>
+
+<!-- ══════════ 약관 및 정책 ══════════
+     위탁·국외이전은 동의가 아니라 '고지' 사항이라 동의 화면이 아니라 여기에 둔다.
+     조문 본문은 법무 검토 후 채운다 — 지금 것은 자리를 잡기 위한 더미다. -->
+<section class="screen" id="scr-legal">
+  <div class="gnb">
+    <i data-lucide="chevron-left" data-back></i>
+    <span class="gnb-title">약관 및 정책</span>
+    <span class="gnb-side"></span>
+  </div>
+  <div class="scroll">
+    <div class="set-list" style="border-top:none">
+      <div class="set-row" data-go="scr-doc"><span class="grow"><b>서비스 이용약관</b></span><i data-lucide="chevron-right"></i></div>
+      <div class="set-row" data-go="scr-doc"><span class="grow"><b>개인정보처리방침</b></span><i data-lucide="chevron-right"></i></div>
+      <div class="set-row" data-go="scr-doc"><span class="grow"><b>개인정보 처리 위탁 · 국외 이전 안내</b></span><i data-lucide="chevron-right"></i></div>
+      <div class="set-row" data-go="scr-doc"><span class="grow"><b>오픈소스 라이선스</b></span><i data-lucide="chevron-right"></i></div>
+    </div>
+    <p class="set-note">앱 버전 <b>1.0.0 (100)</b><br>약관 최종 개정일 2026.08.01</p>
+  </div>
+</section>
+
+<!-- ══════════ 약관 본문 (공용) ══════════
+     실제로는 문서 종류에 따라 본문만 갈아 끼운다. 프로토타입이라 한 벌만 뒀다. -->
+<section class="screen" id="scr-doc">
+  <div class="gnb">
+    <i data-lucide="chevron-left" data-back></i>
+    <span class="gnb-title">서비스 이용약관</span>
+    <span class="gnb-side"></span>
+  </div>
+  <div class="scroll">
+    <div class="doc-head">
+      <h3>서비스 이용약관</h3>
+      <p>시행일 2026.08.01 · 이전 버전 보기</p>
+    </div>
+    <div class="doc-body">
+      <h4>제1조 (목적)</h4>
+      <p>이 약관은 코멜(COMMEL)이 제공하는 서비스의 이용 조건과 절차, 회사와 이용자의 권리·의무·책임사항을 정하는 것을 목적으로 합니다.</p>
+      <h4>제2조 (용어의 정의)</h4>
+      <p>'서비스'란 회사가 제공하는 읽기 콘텐츠와 이에 딸린 기능 일체를 말합니다. '회원'이란 이 약관에 동의하고 계정을 만든 사람을 말합니다.</p>
+      <h4>제3조 (약관의 효력과 변경)</h4>
+      <p>이 약관은 앱 안에 게시함으로써 효력이 생깁니다. 회사는 필요한 경우 관련 법령을 어기지 않는 범위에서 약관을 바꿀 수 있으며, 바꾼 내용은 시행일 7일 전(회원에게 불리한 변경은 30일 전)부터 알려드립니다.</p>
+      <h4>제4조 (회원의 기록)</h4>
+      <p>회원이 남긴 밑줄과 메모는 회원 본인의 것입니다. 회사는 서비스 제공에 필요한 범위에서만 이를 처리하며, 회원이 탈퇴하면 관련 법령이 정한 경우를 빼고 지체 없이 파기합니다.</p>
+      <p style="margin-top:22px;color:var(--text-muted)">※ 실제 조문은 법무 검토 후 확정합니다. 지금 내용은 화면 확인용입니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 문의하기 ══════════
+     ⚠ 결제·구독·해지에 관한 질문은 앱 안에 두지 않는다. 앱 빌드에서 결제 관련 문구를
+        노출하거나 외부 결제 경로를 안내하면 스토어 심사(리더 앱 조항)에 걸린다.
+        해당 문의는 웹과 고객센터에서 받는다. -->
+<section class="screen" id="scr-help">
+  <div class="gnb">
+    <i data-lucide="chevron-left" data-back></i>
+    <span class="gnb-title">문의하기</span>
+    <span class="gnb-side"></span>
+  </div>
+  <div class="scroll">
+    <div class="set-group">자주 묻는 질문</div>
+    <div class="set-list">
+      <details class="faq"><summary>코킷은 언제 올라오나요?</summary>
+        <!-- ⚠ 발행 주기·시각이 확정되면 여기에 채운다. 지금은 확정 전이라 시각을 쓰지 않는다. -->
+        <p>새 코킷이 올라오면 알림으로 알려드려요. 설정 → 알림 설정에서 '새 코킷 발행'을 켜두시면 바로 아실 수 있어요.</p></details>
+      <details class="faq"><summary>밑줄이랑 메모는 어디서 다시 보나요?</summary>
+        <p>인사이트 탭에 모여 있어요. 시간순으로 쭉 보거나 코킷별로 묶어서 볼 수 있고, 모아보기에서는 지난주·지난달 기록을 한 장씩 넘겨 읽을 수 있어요.</p></details>
+      <details class="faq"><summary>낙타AI는 뭘 도와주나요?</summary>
+        <p>읽은 코킷을 바탕으로 내 상황에 맞게 다시 풀어 설명해줘요. 무엇부터 해야 할지 막힐 때 물어보시면 좋아요.</p></details>
+      <details class="faq"><summary>알림이 오지 않아요</summary>
+        <p>설정 → 알림 설정에서 항목이 켜져 있는지 확인해 주세요. 기기 자체에서 코멜 알림이 꺼져 있으면 앱 설정과 관계없이 알림이 오지 않아요.</p></details>
+      <details class="faq"><summary>기기를 바꾸면 기록은 어떻게 되나요?</summary>
+        <p>같은 계정으로 로그인하시면 밑줄·메모·저장한 코킷이 그대로 따라와요.</p></details>
+      <details class="faq"><summary>로그인한 계정을 바꾸고 싶어요</summary>
+        <p>계정을 옮기면 기존 기록은 함께 넘어가지 않아요. 바꾸기 전에 문의를 남겨주시면 도와드릴게요.</p></details>
+    </div>
+
+    <div class="set-group">내 문의</div>
+    <div class="set-list">
+      <div class="set-row"><span class="grow"><b>알림이 안 와요</b><em>2026.08.12 접수</em></span><span class="tail">답변 완료</span><i data-lucide="chevron-right"></i></div>
+    </div>
+
+    <div class="set-btn">
+      <button class="btn btn-primary" style="width:100%" data-go="scr-ask"><i data-lucide="pen-line"></i>문의 남기기</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 문의 남기기 ══════════ -->
+<section class="screen" id="scr-ask">
+  <div class="gnb">
+    <i data-lucide="chevron-left" data-back></i>
+    <span class="gnb-title">문의 남기기</span>
+    <span class="gnb-side"></span>
+  </div>
+  <div class="scroll">
+    <div class="fld">
+      <label>무엇에 대한 문의인가요?</label>
+      <!-- 유형을 먼저 받으면 담당자에게 바로 넘어가고, 되묻는 왕복이 한 번 줄어든다 -->
+      <div class="chip-wrap single" style="gap:8px">
+        <span class="chip toggle on">앱이 잘 안 돼요</span>
+        <span class="chip toggle">계정 · 로그인</span>
+        <span class="chip toggle">알림</span>
+        <span class="chip toggle">코킷 내용</span>
+        <span class="chip toggle">낙타AI</span>
+        <span class="chip toggle">그 밖에</span>
+      </div>
+    </div>
+    <div class="fld">
+      <label>어떤 일이 있었나요?</label>
+      <textarea class="ta" placeholder="언제, 어느 화면에서 생긴 일인지 적어주시면 더 빨리 도와드릴 수 있어요."></textarea>
+    </div>
+    <div class="fld">
+      <label>화면 사진 (선택)</label>
+      <button class="file-btn"><i data-lucide="image-plus"></i>사진 고르기</button>
+    </div>
+    <div class="fld">
+      <label>답변받을 이메일</label>
+      <input class="inp" value="rigeon@gmail.com">
+    </div>
+    <p class="set-note" style="padding-top:16px">보내주신 화면 사진은 문의 처리가 끝나면 지워요.</p>
+  </div>
+  <div class="ed-bottom">
+    <button class="btn btn-primary" style="width:100%" data-go="scr-ask-done">보내기</button>
+  </div>
+</section>
+
+<!-- ══════════ 문의 접수 완료 ══════════ -->
+<section class="screen" id="scr-ask-done">
+  <div class="gnb">
+    <span class="gnb-side"></span>
+    <span class="gnb-title"></span>
+    <span class="gnb-side"></span>
+  </div>
+  <div class="scroll" style="display:flex;flex-direction:column">
+    <div class="done-wrap">
+      <div class="done-ic"><i data-lucide="check"></i></div>
+      <h3>문의를 받았어요</h3>
+      <p>영업일 기준 1~2일 안에 답변드릴게요.<br>답변은 앱 알림과 이메일로 함께 보내드려요.</p>
+    </div>
+    <div class="done-bottom">
+      <button class="btn btn-primary" style="width:100%" data-go="scr-help">확인</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 회원탈퇴 ══════════
+     사라지는 것을 숫자로 세어서 보여준다. '모든 데이터가 삭제됩니다'는 아무 무게가 없다.
+     30일 유예를 둔다(리건, 2026-08-19). 그 안에 같은 계정으로 다시 로그인하면 그대로 돌아온다.
+     날짜를 못 박아 쓴다 — '30일 안에'는 세어야 알고, 세어야 아는 건 결국 아무도 안 센다.
+     ⚠ 유예 기간 동안 데이터는 서비스 DB에서 분리 보관하고 추천·통계에서 뺀다.
+        개인정보처리방침의 파기 절차에 이 30일을 반드시 명시해야 한다 — 방침에 없으면
+        '지체 없이 파기'(개인정보보호법 §21) 위반이 된다.
+     ⚠ 유예 중인 계정으로 로그인하면 곧바로 앱에 들이지 않고 '되살릴까요?' 를 한 번 묻는다.
+        그 화면은 로그인 흐름에 붙는 것이라 여기가 아니라 로그인 기획에서 함께 만든다.
+     ⚠ 구독·결제 관련 안내는 앱 화면에 쓰지 않는다(리더 앱 조항). 서버에서 처리한다. -->
+<section class="screen" id="scr-leave">
+  <div class="gnb">
+    <i data-lucide="chevron-left" data-back></i>
+    <span class="gnb-title">회원탈퇴</span>
+    <span class="gnb-side"></span>
+  </div>
+  <div class="scroll">
+    <div class="leave-hd"><h3>정말 떠나시나요?</h3></div>
+
+    <!-- 해지 화면과 같은 블록이다. 꼬리말만 다르다 — 여기서는 정말 없어지기 때문이다. -->
+    <div class="keep-box">
+      <p class="keep-hd">지금까지 이만큼 쌓으셨어요</p>
+    <div class="keep-nums">
+      <div><b>17</b><span>읽은 코킷</span></div>
+      <div><b>12</b><span>완독</span></div>
+      <div><b>10</b><span>밑줄</span></div>
+      <div><b>6</b><span>메모</span></div>
+      <div><b>12</b><span>저장</span></div>
+    </div>
+    <div class="keep-peek">
+      <div class="keep-q">사람들은 너무 팔고 싶은 사람에게 아무것도 사고 싶지 않습니다.<span>CO:KIT 41</span></div>
+      <div class="keep-m"><i data-lucide="pen-line"></i><p>내 피드 9칸이 전부 오픈 안내랑 후기다. 파는 계정으로 보이고 있었네.</p></div>
+    </div>
+      <p class="keep-foot warn"><i data-lucide="alert-circle"></i>탈퇴하시면 30일 뒤 모두 지워져요.</p>
+    </div>
+
+    <div class="set-note" style="padding-top:10px">탈퇴하시면 아래 기록을 30일 동안 보관했다가 지워요.</div>
+    <ul class="lose">
+      <li><i data-lucide="highlighter"></i>밑줄 <b>10개</b>와 메모 <b>6개</b></li>
+      <li><i data-lucide="bookmark"></i>저장한 코킷 <b>12편</b></li>
+      <li><i data-lucide="message-circle"></i>낙타AI와 나눈 대화</li>
+      <li><i data-lucide="tag"></i>관심사와 그동안 쌓인 추천 기록</li>
+    </ul>
+    <p class="set-note"><b>2026년 9월 18일</b>까지 같은 계정으로 다시 로그인하시면 그대로 돌아와요.<br>그 뒤에는 지워지고 되돌릴 수 없어요.</p>
+
+    <div class="fld" style="padding-top:22px">
+      <label>떠나시는 이유를 알려주세요 (선택)</label>
+      <div class="chip-wrap single" style="gap:8px">
+        <span class="chip toggle">읽을 시간이 없어요</span>
+        <span class="chip toggle">내용이 제 상황과 안 맞아요</span>
+        <span class="chip toggle">앱이 쓰기 불편해요</span>
+        <span class="chip toggle">알림이 많아요</span>
+        <span class="chip toggle">다른 곳을 쓰기로 했어요</span>
+        <span class="chip toggle">그 밖에</span>
+      </div>
+    </div>
+    <div class="fld">
+      <textarea class="ta" style="min-height:96px" placeholder="더 하고 싶은 말씀이 있다면 적어주세요."></textarea>
+    </div>
+  </div>
+  <div class="ed-bottom">
+    <button class="btn btn-danger" style="width:100%" data-open="sheet-leave">탈퇴하기</button>
+  </div>
+</section>
+
+<!-- ══════════ 탈퇴 완료 ══════════ -->
+<section class="screen" id="scr-leave-done">
+  <div class="scroll" style="display:flex;flex-direction:column">
+    <div class="done-wrap">
+      <div class="done-ic"><i data-lucide="hand"></i></div>
+      <h3>탈퇴가 끝났어요</h3>
+      <p><b>2026년 9월 18일</b>까지 같은 계정으로 로그인하시면<br>밑줄과 메모가 그대로 돌아와요.</p>
+      <p style="font-size:12px">그동안 코멜을 읽어주셔서 고맙습니다.</p>
+    </div>
+    <div class="done-bottom">
+      <button class="btn btn-secondary" style="width:100%" data-jump="scr-login">확인</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 읽기 설정 ══════════
+     리더 앱인데 읽기를 조절할 데가 없었다(리건 지적, 2026-08-19).
+     타깃이 소상공인·대표라 40~50대가 상당수다. 13px 본문을 그대로 읽으라는 건 무리다.
+     테마를 넣는 이유는 이걸 저녁과 밤에 펴 드는 사람이 많아서다.
+     ⚠ 여기서 고른 값은 코킷 본문(scr-viewer)과 모아보기 리더(scr-reader)에 함께 걸린다.
+        기기 글꼴 크기 설정과 곱해지지 않도록 실구현에서 한쪽 기준을 정해야 한다. -->
+<section class="screen" id="scr-read">
+  <div class="gnb">
+    <i data-lucide="chevron-left" data-back></i>
+    <span class="gnb-title">읽기</span>
+    <span class="gnb-side"></span>
+  </div>
+  <div class="scroll">
+    <div class="set-group">글자 크기</div>
+    <div class="fs-pick">
+      <label><input type="radio" name="fs" id="fs-s"><span>가</span></label>
+      <label><input type="radio" name="fs" id="fs-m" checked><span>가</span></label>
+      <label><input type="radio" name="fs" id="fs-l"><span>가</span></label>
+      <label><input type="radio" name="fs" id="fs-xl"><span>가</span></label>
+    </div>
+    <div class="fs-prev">
+      <div class="lbl">미리보기</div>
+      <p>사람들은 너무 팔고 싶은 사람에게 아무것도 사고 싶지 않습니다. 공감하며 보다가 갑자기 '사세요'가 나오면, 그 전에 쌓인 공감까지 소급 취소되거든요.</p>
+    </div>
+
+    <div class="set-group">화면 테마</div>
+    <div class="set-list">
+      <label class="set-row pick"><input type="radio" name="th"><span class="th-dot light"></span><span class="grow"><b>밝게</b></span><i data-lucide="check"></i></label>
+      <label class="set-row pick"><input type="radio" name="th"><span class="th-dot dark"></span><span class="grow"><b>어둡게</b></span><i data-lucide="check"></i></label>
+      <label class="set-row pick"><input type="radio" name="th" checked><span class="th-dot auto"></span><span class="grow"><b>기기 설정을 따라요</b></span><i data-lucide="check"></i></label>
+    </div>
+    <p class="set-note">코킷 본문과 모아보기에 함께 적용돼요.</p>
+  </div>
+</section>
+
+<!-- ══════════ 계정 ══════════
+     Google·Apple·이메일 셋을 다 열어 뒀으니 이 화면이 없으면 사고가 난다:
+     Google 로 가입한 사람이 아이폰에서 무심코 'Apple 로 계속하기' 를 누르면
+     계정이 하나 더 생기고 밑줄·메모가 통째로 안 보인다. 그때 되돌릴 방법이 없다.
+     ⚠ 연결 수단이 하나뿐일 때는 그 하나를 끊지 못하게 막는다. 끊는 순간 들어올 문이 사라진다.
+     ⚠ 이메일 연결은 매직 링크 / 비밀번호 중 무엇으로 할지 아직 미정. -->
+<section class="screen" id="scr-account">
+  <div class="gnb">
+    <i data-lucide="chevron-left" data-back></i>
+    <span class="gnb-title">계정</span>
+    <span class="gnb-side"></span>
+  </div>
+  <div class="scroll">
+    <div class="acct-hd">
+      <div class="avatar-lg"><i data-lucide="user"></i></div>
+      <div class="grow">
+        <b>rigeon@gmail.com</b>
+        <em>2026.08.18 가입 · Google로 로그인 중</em>
+      </div>
+    </div>
+
+    <div class="set-group">로그인 수단</div>
+    <div class="set-list">
+      <div class="set-row"><span class="oauth-ic">G</span><span class="grow"><b>Google</b><em>rigeon@gmail.com</em></span><span class="tail on">연결됨</span></div>
+      <div class="set-row"><span class="oauth-ic"><i data-lucide="apple"></i></span><span class="grow"><b>Apple</b></span><span class="tail">연결하기</span><i data-lucide="chevron-right"></i></div>
+      <div class="set-row"><span class="oauth-ic"><i data-lucide="mail"></i></span><span class="grow"><b>이메일</b></span><span class="tail">연결하기</span><i data-lucide="chevron-right"></i></div>
+    </div>
+    <p class="set-note">여러 수단을 한 계정에 붙여두면 <b>어느 것으로 열어도 밑줄과 메모가 그대로 따라와요.</b><br>붙여두지 않고 다른 방식으로 로그인하면 계정이 새로 만들어져요.</p>
+
+    <div class="set-group">기기</div>
+    <div class="set-list">
+      <div class="set-row"><span class="grow"><b>iPhone 15 Pro</b><em>지금 이 기기 · 방금 전</em></span></div>
+      <div class="set-row"><span class="grow"><b>Chrome · Windows</b><em>2026.08.17</em></span><span class="tail">로그아웃</span></div>
+    </div>
+    <p class="set-note">모르는 기기가 있으면 로그아웃하고 문의해 주세요.</p>
+  </div>
+</section>
+
+<section class="screen" id="scr-settings">
+  <div class="gnb">
+    <i data-lucide="chevron-left" data-back></i>
+    <span class="gnb-title">설정</span>
+    <span class="gnb-side"></span>
+  </div>
+  <div class="scroll">
+    <!-- 읽기를 맨 위에 둔다. 읽으려고 들어온 앱에서 첫 줄이 결제 내역일 이유가 없다. -->
+    <div class="set-group">읽기</div>
+    <div class="menu-list">
+      <div class="menu-row" data-go="scr-read"><i data-lucide="type"></i><span class="grow">글자 크기 · 화면 테마</span><i data-lucide="chevron-right"></i></div>
+    </div>
+
+    <div class="set-group">계정</div>
+    <div class="menu-list">
+      <div class="menu-row" data-go="scr-account"><i data-lucide="user-round-cog"></i><span class="grow">계정</span><i data-lucide="chevron-right"></i></div>
+      <div class="menu-row" data-go="scr-notiset"><i data-lucide="bell"></i><span class="grow">알림 설정</span><i data-lucide="chevron-right"></i></div>
+      <div class="menu-row" data-go="scr-lang"><i data-lucide="globe"></i><span class="grow">언어</span><i data-lucide="chevron-right"></i></div>
+    </div>
+
+    <div class="set-group">서비스</div>
+    <div class="menu-list">
+      <!-- 이용내역은 앱 안에서 열지 않고 웹으로 빠진다. 그래서 화살표 대신 외부링크 아이콘. -->
+      <!-- 웹에서는 앱과 달리 밖으로 나가지 않는다. 여기서 바로 연다 -->
+      <div class="menu-row" data-go="scr-orders"><i data-lucide="receipt-text"></i><span class="grow">이용내역</span><i data-lucide="chevron-right"></i></div>
+      <div class="menu-row" data-go="scr-legal"><i data-lucide="file-text"></i><span class="grow">약관 및 정책</span><i data-lucide="chevron-right"></i></div>
+      <div class="menu-row" data-go="scr-help"><i data-lucide="circle-help"></i><span class="grow">문의하기</span><i data-lucide="chevron-right"></i></div>
+    </div>
+
+    <div class="set-group"></div>
+    <div class="menu-list">
+      <!-- 로그아웃과 탈퇴는 화면을 넘기기 전에 시트로 한 번 붙잡는다 -->
+      <div class="menu-row" data-open="sheet-logout"><i data-lucide="log-out"></i><span class="grow">로그아웃</span><i data-lucide="chevron-right"></i></div>
+      <div class="menu-row danger" data-go="scr-leave"><i data-lucide="user-x"></i><span class="grow">회원탈퇴</span><i data-lucide="chevron-right"></i></div>
+    </div>
+    <!-- 버전은 맨 아래. 문의를 받으면 제일 먼저 물어보는 값이라 찾기 쉬워야 한다. -->
+    <p class="set-note" style="padding-bottom:24px">앱 버전 1.0.0 (100)</p>
+  </div>
+</section>
+</main>
+
+</div><!-- /.phone -->
+
+<script src="assets/layout.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

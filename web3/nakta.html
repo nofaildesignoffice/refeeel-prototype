@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<!-- 눈금으로든 입력칸을 눌러서든 화면이 확대되지 않게 한다(리건, 2026-11-17) -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>낙타AI · COMMEL 웹 v3</title>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<!-- 낙타AI  (Next.js: app/nakta/page.tsx) -->
+<script>window.PAGE = "scr-chat";</script>
+
+<div class="phone">
+
+<main class="stage">
+</main>
+
+<div class="nk-widget" id="nk-widget">
+
+<section class="screen" id="scr-chat">
+  <!-- 배경 장면(리건, 2026-11-17) — 화면 전체를 덮는다. 두 겹이다.
+       영상(ins-r10)이 하늘·빛기둥·지평선·안개·자갈 바닥을 맡고,
+       캔버스가 그 위에 양옆 산과 코어와 떠 있는 돌을 그린다.
+       영상이 서면 poster(첫 장)가 그림처럼 남는다. -->
+  <!-- 영상을 ins-r10 으로 바꿨다(리건, 2026-11-18). 16:9 로 다시 그린 새 파일이다.
+       전까지 쓰던 1208×1510 세로 영상은 넓은 화면에서 가운데 기둥처럼 서고 양옆이 비었다.
+       그 빈자리를 캔버스가 영상 맨 끝 한 줄을 매 장 떠다가 가로로 늘여 메웠는데,
+       그 한 줄에 실린 압축 잡음이 수백 픽셀 폭으로 퍼져서 그 자리가 매 장 깜빡였다.
+       영상이 준비되기 전에는 그리지도 못해서, 처음 뜰 때 양옆이 잘려 보였다.
+       16:9 는 넓은 화면을 혼자 채운다. 이을 일이 없다. 폰에서는 cover 가 양옆을 잘라 낸다.
+       ins-r10 은 레이마칭으로 새로 그렸다. 2560×1440, 24fps, 144장(6초).
+       움직이는 값이 전부 시간의 cos·sin 으로만 되어 있어서 한 바퀴 돌면 처음과 똑같다.
+       ins-r8 처럼 끝과 처음을 이어 붙이지 않았고, ins-r9 처럼 겹쳐 녹이지도 않았다.
+       실측: 한 장 넘어갈 때 바뀌는 양 0.098, 돌아가는 자리 0.49(ins-r8 은 1.51, ins-r9 는 1.02).
+       4단계 이상 바뀐 픽셀이 돌아가는 자리에서 0.48%다(ins-r8 은 9.9%).
+       4장 주기 출렁임은 0.3%다(ins-r8 은 2.5%). crf 20, b-qoffset=0 으로 묶었다.
+       매 장 같은 디더를 깔아서 매끈한 회색의 띠를 지우면서도 장마다 흔들리지 않게 했다.
+       폰에 보이는 가운데 24% 밖은 렌더링 단계에서 어둡게 떨어뜨렸다. 16:9 는 그 밖까지
+       진짜 장면이 들어차서, 그냥 두면 넓은 화면이 전체적으로 밝고 펑퍼짐해진다.
+       ins-r8·ins-r9 파일은 그대로 둔다. -->
+  <div class="nk-stage" aria-hidden="true">
+    <video class="ins-vid" autoplay muted loop playsinline preload="auto"
+      poster="../assets/ins/ins-r10.jpg">
+      <source src="../assets/ins/ins-r10.mp4" type="video/mp4">
+    </video>
+    <video class="ins-vid ins-vid-b" muted loop playsinline preload="auto">
+      <source src="../assets/ins/ins-r10.mp4" type="video/mp4">
+    </video>
+    <canvas class="ins-scene"></canvas>
+    <i class="nk-tint"></i>
+  </div>
+  <div class="topbar">
+    <span class="logo">낙타AI</span>
+    <div class="topbar-right">
+      <i data-lucide="history"></i>
+    </div>
+  </div>
+
+  <div class="scroll">
+    <div class="sec" style="padding-bottom:2px">
+      <div class="nk-hero">
+        <svg class="nk-ill" viewBox="0 0 100 100" aria-hidden="true"><use href="#spark"></use></svg>
+        <div class="nk-kick">NAKTA AI</div>
+        <b>낙타AI에게 코킷 추천 받기</b>
+        <p>고민을 이야기하면 지금 읽어야 할 코킷을 골라드려요.</p>
+      </div>
+      <!-- 말할 자리. 좀은 화면에서는 머리 바로 아래다(리건, 2026-11-17).
+           넓은 화면에서는 예전대로 방 바닥에 붙는다 — 아래 NKBAR 가 자리를 옮긴다. -->
+      <div class="chat-input nk-home-input">
+        <div class="ci-field">
+          <input class="ci-box" id="nk-home-ci" type="text" placeholder="무엇이든 물어보세요">
+          <button class="ci-send" id="nk-home-send" data-go="scr-chatstart" aria-label="보내기"><i data-lucide="arrow-up"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 낙타AI 진입 카드(act-card primary)는 지웠다(리건, 2026-11-17).
+         카드 새 제목과 설명은 위 nk-hero 로 옮기고,
+         대화 시작은 입력창의 보내기(#nk-home-send)가 맡는다. -->
+
+    <div class="sec" style="padding-top:16px">
+      <div class="sec-head"><span class="sec-title">최근 대화</span><span class="sec-more">전체보기</span></div>
+      <div class="ask-list">
+        <div class="ask-row hist" data-go="scr-chatroom">
+          <div><b>릴스 조회수 vs 매출</b><em>코킷 2개 추천받음 · 3일 전</em></div>
+          <i data-lucide="chevron-right"></i>
+        </div>
+        <div class="ask-row hist" data-go="scr-chatroom">
+          <div><b>프로필 첫 줄 다시 쓰기</b><em>코킷 3개 추천받음 · 지난주</em></div>
+          <i data-lucide="chevron-right"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="bottomnav">
+    <button class="nav-item" data-tab="scr-home"><i data-lucide="home"></i><span>홈</span></button>
+    <button class="nav-item" data-tab="scr-search"><i data-lucide="search"></i><span>검색</span></button>
+    <button class="nav-item on" data-tab="scr-chat"><i data-lucide="message-circle"></i><span>낙타AI</span></button>
+    <button class="nav-item" data-tab="scr-library"><i data-lucide="lightbulb"></i><span>인사이트</span></button>
+    <button class="nav-item" data-tab="scr-my"><i data-lucide="user"></i><span>내 코킷</span></button>
+  </nav>
+</section>
+
+<!-- ══════════ 낙타AI — 대화 시작 (AI가 건네는 선택지) ══════════ -->
+<section class="screen" id="scr-chatstart">
+  <div class="gnb">
+    <i data-lucide="arrow-left" data-back></i>
+    <span class="gnb-title">낙타AI</span>
+    <i data-lucide="more-horizontal"></i>
+  </div>
+
+  <div class="chat-area">
+    <div class="bubble ai">안녕하세요 리건님. 지금 어떤 게 막혀 있나요?<br><br>비슷한 게 있으면 아래에서 골라주세요. 없으면 직접 이야기해주셔도 좋아요.</div>
+
+    <div class="opt-list">
+      <div class="opt-row" data-go="scr-chatroom"><span>릴스 조회수는 나오는데 매출이 안 늘어요</span><i data-lucide="arrow-up-right"></i></div>
+      <div class="opt-row" data-go="scr-chatroom"><span>뭘 올려야 할지 매번 막막해요</span><i data-lucide="arrow-up-right"></i></div>
+      <div class="opt-row" data-go="scr-chatroom"><span>상세페이지까지 오는데 결제가 안 돼요</span><i data-lucide="arrow-up-right"></i></div>
+      <div class="opt-row" data-go="scr-chatroom"><span>내 계정이 남들 눈에 어떻게 보일까요?</span><i data-lucide="arrow-up-right"></i></div>
+      <div class="opt-row opt-none" data-optnone><i data-lucide="pencil-line"></i><span>이 중에 없어요 · 직접 이야기할게요</span></div>
+    </div>
+
+    <!-- "이 중에 없어요"를 눌렀을 때만 나온다 -->
+    <div class="bubble ai nk-follow" id="nk-follow">
+      좋아요. <b>정리해서 쓰지 않으셔도 괜찮아요.</b><br>지금 상황을 그대로 적어주시면 제가 되물어가며 정리해드릴게요.
+      <span class="nk-eg">예) 오픈 3개월인데 재방문이 없어요<br>예) DM은 오는데 결제까지 안 이어져요</span>
+    </div>
+  </div>
+
+  <div class="chat-input">
+    <div class="ci-box" id="nk-ci" data-go="scr-chatroom">고민을 이야기해보세요</div>
+    <i data-lucide="send"></i>
+  </div>
+</section>
+
+<!-- ══════════ 낙타AI — 대화 화면 ══════════ -->
+<section class="screen" id="scr-chatroom">
+  <div class="gnb">
+    <i data-lucide="arrow-left" data-back></i>
+    <span class="gnb-title">낙타AI</span>
+    <i data-lucide="more-horizontal"></i>
+  </div>
+
+  <div class="chat-area">
+    <div class="bubble user">릴스 조회수는 잘 나오는데 매출이 안 늘어요. 릴스를 더 올려야 할까요?</div>
+    <div class="bubble ai">조회수가 나오는데 매출이 안 는다면, 문제는 릴스의 양이 아니라 <b>조회 이후의 전환 구조</b>일 가능성이 높아요.<br><br>지금 릴스를 본 사람이 그다음에 하게 되는 행동이 뭔가요?</div>
+    <div class="bubble user">음... 딱히 없는 것 같아요. 프로필 링크 정도?</div>
+    <div class="bubble ai">그게 진짜 문제예요. <b>조회수가 아니라 전환 설계가 비어있는 것.</b> 이 코킷 두 개가 정확히 그 문제를 다룹니다.</div>
+    <div class="chat-rekit" data-go="scr-viewer">
+      <div class="img-ph"><i data-lucide="image"></i></div>
+      <div class="cr-body"><div class="cr-num">CO:KIT 41</div><div class="cr-title">팔지 않으면 팔리는 3단계 콘텐츠 퍼널</div></div>
+      <i data-lucide="chevron-right"></i>
+    </div>
+    <div class="chat-rekit" data-go="scr-viewer">
+      <div class="img-ph"><i data-lucide="image"></i></div>
+      <div class="cr-body"><div class="cr-num">CO:KIT 03</div><div class="cr-title">노출이 매출이 되는 법: 콘텐츠 퍼널 3단계</div></div>
+      <i data-lucide="chevron-right"></i>
+    </div>
+  </div>
+
+  <!-- 보내기를 입력칸 안으로 넣었다(리건, 2026-11-18) — 첫 화면의 .nk-home-input 과 같은 구조다 -->
+  <div class="chat-input">
+    <div class="ci-field">
+      <div class="ci-box">이어서 물어보세요</div>
+      <button class="ci-send" aria-label="보내기"><i data-lucide="arrow-up"></i></button>
+    </div>
+  </div>
+</section>
+</div>
+
+</div><!-- /.phone -->
+
+<script src="assets/layout.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
