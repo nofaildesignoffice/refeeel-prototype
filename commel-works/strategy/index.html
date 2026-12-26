@@ -116,6 +116,13 @@ mark.pending-inline{background:var(--pending-bg);color:var(--ink);padding:2px 4p
 .pcff-scroll.pan-ready{cursor:grab}.pcff-scroll.is-panning{cursor:grabbing;user-select:none}
 @media(max-width:760px){.pcff-scroll{height:520px}.wf-toolbar{align-items:flex-start}}
 @media print{.wf-toolbar{display:none}.pcff-scroll{height:auto;overflow:visible;border:0}.pcff-svg{width:100%;min-width:0;height:auto}}
+
+.customer-service-matrix .table-wrap{max-height:none}
+.customer-service-matrix table{min-width:2100px;table-layout:fixed}
+.customer-service-matrix th,.customer-service-matrix td{width:300px}
+.customer-service-matrix th:first-child,.customer-service-matrix td:first-child{position:sticky;left:0;z-index:1;background:#f3f5eb;border-right:1px solid var(--card-line)}
+.customer-service-matrix .matrix-hint{font-size:12px;color:var(--muted)}
+@media print{.customer-service-matrix table{min-width:0;table-layout:auto}.customer-service-matrix th,.customer-service-matrix td{width:auto;font-size:8pt}.customer-service-matrix th:first-child,.customer-service-matrix td:first-child{position:static}}
 </style></head><body><a class="skip" href="#main">본문으로 이동</a><div aria-hidden="true" class="progress"></div><aside class="sidebar"><a class="brand" href="#main">COMMEL WORKS<i></i></a><div class="edition">BUSINESS PLAN &amp; STRATEGY</div><div class="nav-label">CONTENTS / 16 CHAPTERS</div><nav aria-label="문서 목차"><div class="nav-group">01 / 사업 기획</div><a href="#chapter-01"><span>01</span>사업 개요와 목표</a><a href="#chapter-02"><span>02</span>고객 문제와 사업 기회</a><a href="#chapter-03"><span>03</span>고객 구분과 객단가별 구매 구조</a><a href="#chapter-04"><span>04</span>가치 제안과 고객 적합성</a><div class="nav-group">02 / 사업 전략</div><a href="#chapter-05"><span>05</span>사업 전략과 포지셔닝</a><a href="#chapter-06"><span>06</span>비즈니스 모델과 가치 전달 구조</a><div class="nav-group">03 / 서비스·수익 설계</div><a href="#chapter-07"><span>07</span>서비스 체계와 구매 경로</a><a href="#chapter-08"><span>08</span>서비스별 기획과 완료 기준</a><a href="#chapter-09"><span>09</span>가격 전략과 수익모델</a><div class="nav-group">04 / 마케팅·영업</div><a href="#chapter-10"><span>10</span>브랜드와 마케팅 전략</a><a href="#chapter-11"><span>11</span>영업 전략과 고객 경험</a><div class="nav-group">05 / 운영·손익</div><a href="#chapter-12"><span>12</span>운영 계획과 조직 역할</a><a href="#chapter-13"><span>13</span>비용 구조와 손익 관리</a><div class="nav-group">06 / 검증·실행</div><a href="#chapter-14"><span>14</span>핵심 지표와 사업 검증</a><a href="#chapter-15"><span>15</span>실행 로드맵과 보완 과제</a><a href="#chapter-16"><span>16</span>린 캔버스와 자료 기준</a></nav><div class="rail-footer"><button class="print-button" type="button">인쇄 / PDF 저장 ↗</button><br/>v0.1 · 현재 정보 기반 초안 · 2026.12.23</div></aside><main id="main"><div class="topline"><span>코멜웍스 · 사업 개발 문서</span><span>DRAFT 0.1 / DECEMBER 2026</span></div><header class="hero"><div class="eyebrow">BUSINESS PLAN &amp; STRATEGY</div><h1>사업기획 및<br/>전략서<span>.</span></h1><div class="hero-meta">2026.12.23   /   v0.1   /   현재 정보로 정리한 사업 개발 초안</div><div class="intro">
 <p><strong>Business Strategy &amp; Execution · 비즈니스 전략 컨설팅 및 실행</strong></p>
 <p>사업의 다음 성장을 위해 무엇을 바꿀지 함께 정하고, 고객이 선택하는 판매 환경과 팀이 실행하는 업무 방식을 만듭니다.</p>
@@ -311,105 +318,7 @@ mark.pending-inline{background:var(--pending-bg);color:var(--ink);padding:2px 4p
 <p>전략의 적절성, 결과물의 사용 가능성, 고객 내부에서 이어갈 수 있는 실행 기준을 함께 제공한다. 매출 상승·광고 수익률·완전 무인 운영을 보장하는 표현은 사용하지 않는다.</p>
 <h3>밸류 프로포지션 캔버스 적용 — 여섯 상황별 대응</h3>
 <p>02장의 고객 상황을 출발점으로 고객이 해야 하는 일·막히는 지점·기대 결과를 정리하고, 그에 대응하는 서비스를 연결한다. 아래 세부 설명은 기존 전략을 확장한 기획 가설이며, 실제 고객의 인용문이나 측정 결과는 아니다. 고객의 상황을 먼저 이해하고 필요한 서비스를 선택한다.</p>
-<details class="source-details"><summary>여섯 상황별 고객 과제와 서비스 대응 펼쳐 보기</summary><h4>고객이 해야 하는 일 · 불만 · 기대 결과</h4>
-<div aria-label="표: 고객이 해야 하는 일 · 불만 · 기대 결과" class="table-wrap" role="region" tabindex="0"><table>
-<thead>
-<tr>
-<th scope="col">고객이 처한 상황</th>
-<th scope="col">고객이 해야 하는 일</th>
-<th scope="col">불만·막히는 자리</th>
-<th scope="col">기대·바라는 결과</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>무엇이 문제인지 모를 때</td>
-<td>기존 시도의 결과를 비교해 성장에 가장 큰 영향을 주는 원인을 찾는다.</td>
-<td>여러 시도를 했지만 무엇 때문에 결과가 달라졌는지 구분하기 어렵다.</td>
-<td>바꿀 일과 유지할 일, 먼저 확인할 일을 알 수 있다.</td>
-</tr>
-<tr>
-<td>큰 투자를 앞뒀을 때</td>
-<td>투자 대안의 비용·기대 효과와 검증 순서를 비교한다.</td>
-<td>출시·리뉴얼 등 여러 선택 사이에서 우선순위를 정하기 어렵다.</td>
-<td>큰 비용을 쓰기 전에 확인할 것과 투자할 순서가 명확하다.</td>
-</tr>
-<tr>
-<td>경쟁력이 고객에게 전달되지 않을 때</td>
-<td>고객이 선택할 이유를 찾아 상품과 메시지에 반영한다.</td>
-<td>기존 고객은 가치를 알지만 처음 보는 고객에게 설명하기 어렵다.</td>
-<td>고객이 상품의 가치와 선택 이유를 이해할 수 있다.</td>
-</tr>
-<tr>
-<td>기존 성장 방식이 한계에 닿았을 때</td>
-<td>기존 강점과 자산을 살릴 새 고객층·시장·수익모델을 검토한다.</td>
-<td>익숙한 방식으로 더 성장하기 어렵고 다음 기회를 판단할 기준이 부족하다.</td>
-<td>새로운 성장 기회와 먼저 검증할 대안을 정할 수 있다.</td>
-</tr>
-<tr>
-<td>방향은 정했지만 실행이 어려울 때</td>
-<td>팀과 협력사의 공통 기준을 세우고 상품 제안·판매 환경을 구현한다.</td>
-<td>전략이 있어도 역할과 결과물 사이의 기준이 달라 실행을 맞추기 어렵다.</td>
-<td>여러 담당자가 같은 방향으로 일하고 결과물이 일관되게 구현된다.</td>
-</tr>
-<tr>
-<td>성장과 함께 조직의 부담이 커질 때</td>
-<td>업무량과 판단 난이도를 따져 채용·위임·자동화 범위를 나눈다.</td>
-<td>대표와 담당자에게 일이 쌓이지만 무엇을 맡기고 자동화할지 정하기 어렵다.</td>
-<td>필요한 사람이 맡을 일과 도구가 처리할 일이 구분되고 운영 부담이 줄어든다.</td>
-</tr>
-</tbody>
-</table></div>
-<h4>제품·서비스 · 불만을 줄이는 방식 · 기대를 만드는 방식</h4>
-<div aria-label="표: 제품·서비스 · 불만을 줄이는 방식 · 기대를 만드는 방식" class="table-wrap" role="region" tabindex="0"><table>
-<thead>
-<tr>
-<th scope="col">고객이 처한 상황</th>
-<th scope="col">제공할 제품·서비스</th>
-<th scope="col">불만을 줄이는 방식</th>
-<th scope="col">기대를 만드는 방식</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>무엇이 문제인지 모를 때</td>
-<td>Plan의 사업 진단, 시도별 결과 비교와 우선 과제</td>
-<td>사실과 가정을 나누고 원인별 확인 과제를 정한다.</td>
-<td>다음 행동의 근거와 우선순위를 남긴다.</td>
-</tr>
-<tr>
-<td>큰 투자를 앞뒀을 때</td>
-<td>Plan의 투자 대안 비교, 검증 계획과 실행 순서</td>
-<td>선택·보류 이유와 비용·기대 효과를 비교할 기준을 제시한다.</td>
-<td>고객이 검증 결과를 바탕으로 투자 결정을 내릴 수 있게 한다.</td>
-</tr>
-<tr>
-<td>경쟁력이 고객에게 전달되지 않을 때</td>
-<td>고객의 선택 이유와 메시지, 필요한 상품 제안·상세페이지·자사몰</td>
-<td>공급자 관점의 설명을 고객의 구매 이유와 근거에 연결한다.</td>
-<td>처음 보는 고객도 가치를 이해하고 다음 행동을 할 수 있는 정보를 구성한다.</td>
-</tr>
-<tr>
-<td>기존 성장 방식이 한계에 닿았을 때</td>
-<td>Plan의 새 고객층·시장·수익모델 검토와 검증 순서</td>
-<td>기존 자산과 새로운 기회의 적합성을 비교하고 검증할 가정을 구분한다.</td>
-<td>다음 성장 대안을 선택하고 검증할 수 있는 기준을 남긴다.</td>
-</tr>
-<tr>
-<td>방향은 정했지만 실행이 어려울 때</td>
-<td>공통 기획·검수 기준, Launch의 판매 환경 구축, 필요한 협업·교육</td>
-<td>담당자별 역할과 결과물의 연결을 정리하고 같은 기준으로 검수한다.</td>
-<td>실제로 사용할 결과물과 고객 팀이 이어갈 운영 안내를 전달한다.</td>
-</tr>
-<tr>
-<td>성장과 함께 조직의 부담이 커질 때</td>
-<td>업무·역할 설계, 필요한 메타 교육·AI 업무 자동화 환경 구축과 담당자 교육</td>
-<td>사람의 판단이 필요한 일과 반복 처리할 일을 나누고 실제 적용을 돕는다.</td>
-<td>담당자가 직접 수행·검수할 수 있는 절차와 도구를 남긴다.</td>
-</tr>
-</tbody>
-</table></div>
-</details><p>한 상황을 서비스 하나에 고정하지 않는다. 같은 고객에게 여러 상황이 겹칠 수 있으며, 이미 정해진 방향과 자료가 있으면 필요한 구축·교육·자동화로 바로 진입할 수 있다. 채용·위임 범위를 설계하는 것은 채용 대행이나 상시 운영 대행을 제공한다는 뜻이 아니다.</p>
+<details class="source-details customer-service-matrix"><summary>여섯 상황별 고객 과제와 서비스 대응 펼쳐 보기</summary><p class="matrix-hint">한 행에서 고객의 상황부터 서비스와 기대 효과까지 확인할 수 있습니다. 표를 좌우로 스크롤해 보세요.</p><div class="table-wrap" role="region" tabindex="0" aria-label="고객 과제와 서비스 대응 통합표"><table><thead><tr><th scope="col">고객이 처한 상황</th><th scope="col">고객이 해야 하는 일</th><th scope="col">불만·막히는 자리</th><th scope="col">기대·바라는 결과</th><th scope="col">제공할 제품·서비스</th><th scope="col">불만을 줄이는 방식</th><th scope="col">기대를 만드는 방식</th></tr></thead><tbody><tr><td>무엇이 문제인지 모를 때</td><td>기존 시도의 결과를 비교해 성장에 가장 큰 영향을 주는 원인을 찾는다.</td><td>여러 시도를 했지만 무엇 때문에 결과가 달라졌는지 구분하기 어렵다.</td><td>바꿀 일과 유지할 일, 먼저 확인할 일을 알 수 있다.</td><td>Plan의 사업 진단, 시도별 결과 비교와 우선 과제</td><td>사실과 가정을 나누고 원인별 확인 과제를 정한다.</td><td>다음 행동의 근거와 우선순위를 남긴다.</td></tr><tr><td>큰 투자를 앞뒀을 때</td><td>투자 대안의 비용·기대 효과와 검증 순서를 비교한다.</td><td>출시·리뉴얼 등 여러 선택 사이에서 우선순위를 정하기 어렵다.</td><td>큰 비용을 쓰기 전에 확인할 것과 투자할 순서가 명확하다.</td><td>Plan의 투자 대안 비교, 검증 계획과 실행 순서</td><td>선택·보류 이유와 비용·기대 효과를 비교할 기준을 제시한다.</td><td>고객이 검증 결과를 바탕으로 투자 결정을 내릴 수 있게 한다.</td></tr><tr><td>경쟁력이 고객에게 전달되지 않을 때</td><td>고객이 선택할 이유를 찾아 상품과 메시지에 반영한다.</td><td>기존 고객은 가치를 알지만 처음 보는 고객에게 설명하기 어렵다.</td><td>고객이 상품의 가치와 선택 이유를 이해할 수 있다.</td><td>고객의 선택 이유와 메시지, 필요한 상품 제안·상세페이지·자사몰</td><td>공급자 관점의 설명을 고객의 구매 이유와 근거에 연결한다.</td><td>처음 보는 고객도 가치를 이해하고 다음 행동을 할 수 있는 정보를 구성한다.</td></tr><tr><td>기존 성장 방식이 한계에 닿았을 때</td><td>기존 강점과 자산을 살릴 새 고객층·시장·수익모델을 검토한다.</td><td>익숙한 방식으로 더 성장하기 어렵고 다음 기회를 판단할 기준이 부족하다.</td><td>새로운 성장 기회와 먼저 검증할 대안을 정할 수 있다.</td><td>Plan의 새 고객층·시장·수익모델 검토와 검증 순서</td><td>기존 자산과 새로운 기회의 적합성을 비교하고 검증할 가정을 구분한다.</td><td>다음 성장 대안을 선택하고 검증할 수 있는 기준을 남긴다.</td></tr><tr><td>방향은 정했지만 실행이 어려울 때</td><td>팀과 협력사의 공통 기준을 세우고 상품 제안·판매 환경을 구현한다.</td><td>전략이 있어도 역할과 결과물 사이의 기준이 달라 실행을 맞추기 어렵다.</td><td>여러 담당자가 같은 방향으로 일하고 결과물이 일관되게 구현된다.</td><td>공통 기획·검수 기준, Launch의 판매 환경 구축, 필요한 협업·교육</td><td>담당자별 역할과 결과물의 연결을 정리하고 같은 기준으로 검수한다.</td><td>실제로 사용할 결과물과 고객 팀이 이어갈 운영 안내를 전달한다.</td></tr><tr><td>성장과 함께 조직의 부담이 커질 때</td><td>업무량과 판단 난이도를 따져 채용·위임·자동화 범위를 나눈다.</td><td>대표와 담당자에게 일이 쌓이지만 무엇을 맡기고 자동화할지 정하기 어렵다.</td><td>필요한 사람이 맡을 일과 도구가 처리할 일이 구분되고 운영 부담이 줄어든다.</td><td>업무·역할 설계, 필요한 메타 교육·AI 업무 자동화 환경 구축과 담당자 교육</td><td>사람의 판단이 필요한 일과 반복 처리할 일을 나누고 실제 적용을 돕는다.</td><td>담당자가 직접 수행·검수할 수 있는 절차와 도구를 남긴다.</td></tr></tbody></table></div></details><p>한 상황을 서비스 하나에 고정하지 않는다. 같은 고객에게 여러 상황이 겹칠 수 있으며, 이미 정해진 방향과 자료가 있으면 필요한 구축·교육·자동화로 바로 진입할 수 있다. 채용·위임 범위를 설계하는 것은 채용 대행이나 상시 운영 대행을 제공한다는 뜻이 아니다.</p>
 <p class="pending">시간 절감량, 구매 전환 개선폭, 재작업 감소량은 미측정이다. 시작 전 기준값과 완료 후 비교 방식을 합의해 확인한다.</p>
 <h3>아직 해결하지 못하는 불편</h3>
 <p>담당자가 전혀 없는 고객에게 교육이나 도구만 전달해도 운영은 해결되지 않는다. 상품 자체의 수요가 부족하면 화면 구축만으로 판매를 보장할 수 없다. 실행 주체·상품 검증·판매 환경 중 어느 것이 먼저 필요한지 구분해야 한다.</p></section><section aria-labelledby="heading-05" class="chapter" id="chapter-05"><div class="section-label">CHAPTER 05</div><h2 id="heading-05">사업 전략과 포지셔닝</h2>
