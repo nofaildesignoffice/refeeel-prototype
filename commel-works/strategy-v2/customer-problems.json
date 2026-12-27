@@ -1,0 +1,1438 @@
+{
+  "updated": "2026-12-27",
+  "scope": "기존 핵심 사례 35 + 신규 원문 10 + 가설 7; 독립 고객 수나 시장 빈도가 아님",
+  "scoring": "분석자 잠정 평가, 심각성/긴급성/반복성/손실/해결 노력 각 0–2; 실제 지불 의사와 별개",
+  "services": {
+    "consult": "1:1 컨설팅",
+    "diagnosis": "브랜드 진단",
+    "strategy": "브랜드 전략 컨설팅",
+    "meta": "메타광고 교육",
+    "renew": "자사몰 리뉴얼",
+    "shop": "자사몰 제작",
+    "web": "홈페이지 제작",
+    "landing": "랜딩페이지 제작",
+    "detail": "상세페이지 제작",
+    "photo": "촬영",
+    "reels": "유어릴스",
+    "automation": "자동화 진단·기획·개발",
+    "tool": "자동화툴 구독"
+  },
+  "service_notes": {
+    "all": "상품보다 고객이 실제로 막힌 일부터 읽습니다. 같은 문제에 여러 서비스가 연결될 수 있으며, 목록은 시장 전체가 아닌 이번 조사 범위입니다.",
+    "consult": "한 가지 의사결정·우선순위를 정할 때의 문제입니다. 장기 조사·전략 과제가 필요하면 별도 범위를 정합니다.",
+    "diagnosis": "매출·유입·구매·운영 사이의 병목을 찾는 문제입니다. 진단 전 원인을 디자인이나 광고로 단정하지 않습니다.",
+    "strategy": "고객·시장 진입·상품 제안·채널·자원 배분의 선택 문제입니다. 브랜딩 지식 부족은 별도 검증할 가설입니다.",
+    "meta": "Meta 직접 운영 사례와 범용 광고 판단 문제를 구분합니다. 네이버 등 다른 매체 사례는 메타 교육 수요를 직접 입증하지 않습니다.",
+    "renew": "기존 판매 환경의 측정·구매 동선·변경 이후 문제입니다. 일부 설정 수정으로 끝날 수도 있어 전체 리뉴얼이 필수는 아닙니다.",
+    "shop": "새 자사몰이 필요한지 결정하는 문제와 실제 구축 중 막힘을 함께 봅니다. 자사몰 제작보다 기존 판매처 검증이 먼저일 수 있습니다.",
+    "web": "홈페이지 제작은 기존 브랜드 웹 상품을 뜻합니다. 소개·신뢰·문의 동선의 문제이며, 국내 직접 구매 근거는 아직 얇습니다.",
+    "landing": "출시·광고·예약 등 한 목적의 페이지가 필요한 상황입니다. 유입 대상·제안 문제도 있어 제작만으로 전환을 보장하지 않습니다.",
+    "detail": "상품 조회→선택→구매 과정의 문제입니다. 사진·문구·구성·가격·수요 중 어느 원인인지 확인한 뒤 제작 여부를 정합니다.",
+    "photo": "신규 촬영비 비교 사례와 기존 촬영 관련 가설을 구분했습니다. 촬영이 구매 전환을 개선한다는 인과관계는 검증하지 않았습니다.",
+    "reels": "시딩 모집·관리 문제는 기존 사례가 있습니다. 릴스 레퍼런스 탐색 문제는 직접 경험과 구독 지불 의사 보완이 필요합니다.",
+    "automation": "진단→기획→개발의 적합성을 확인할 문제입니다. 채용·위임이 먼저인지, 반복 업무인지 확인해야 합니다.",
+    "tool": "구축비와 별개인 지속 구독의 후보 문제입니다. 반복 사용 빈도·대체 비용·월 구독 지불 의사는 아직 검증하지 않았습니다."
+  },
+  "problems": [
+    {
+      "id": "INT2-03",
+      "title": "판로가 없어 재고가 묶임",
+      "services": [
+        "strategy",
+        "diagnosis"
+      ],
+      "components": [
+        2,
+        1,
+        2,
+        2,
+        2
+      ],
+      "case": "유통 담당 동업자가 이탈. 호텔 체인에 연락해 3개월 전 긍정 반응을 받았으나 구매 담당이 기존 공급사를 이유로 거절. 자판기 업자들은 유명 브랜드 대신 살 이유를 물음",
+      "action": "호텔·자판기 업자 직접 접촉",
+      "cost": "초기 투자 약 1.5만 달러, 월 보관비 약 1천 달러(자기 서술)",
+      "unknown": "접촉 건수, 제시한 가격",
+      "url": "https://www.reddit.com/r/smallbusiness/comments/1wjumiq/",
+      "source": "r/smallbusiness",
+      "date": "2026-09-18",
+      "access": "2026-12-26",
+      "region": "캐나다 토론토(자기 서술)",
+      "level": "기존 직접 사례",
+      "payment": "지출 단서만 확인 · 해당 상품 구매 의사 미확인",
+      "score": 9
+    },
+    {
+      "id": "INT2-04",
+      "title": "상품 조회 대비 장바구니 담기가 낮음. 7팩은 조회 66회에 담기 0",
+      "services": [
+        "diagnosis",
+        "detail",
+        "landing",
+        "meta"
+      ],
+      "components": [
+        2,
+        1,
+        2,
+        2,
+        2
+      ],
+      "case": "30일간 Meta·Google 광고에 약 1,300달러를 쓰고 매출 394.95달러, 주문 9건. 구매 4건을 낸 영상 광고는 건당 약 84달러라 중단",
+      "action": "영상·정적 광고, 제안 변경, 리타게팅, 퍼널 단계별 캠페인 분리, 상세페이지·사이즈 선택·속도·결제 개선",
+      "cost": "광고비 약 1,300달러/30일",
+      "unknown": "원가와 마진",
+      "url": "https://www.reddit.com/r/ecommerce/comments/1xpti6e/",
+      "source": "r/ecommerce",
+      "date": "2026-11-07",
+      "access": "2026-12-26",
+      "region": "미국 대상 판매(자기 서술)",
+      "level": "기존 직접 사례",
+      "payment": "지출 단서만 확인 · 해당 상품 구매 의사 미확인",
+      "score": 9
+    },
+    {
+      "id": "INT2-12",
+      "title": "DTC 매출 정체·하락",
+      "services": [
+        "diagnosis",
+        "strategy",
+        "meta"
+      ],
+      "components": [
+        2,
+        1,
+        2,
+        2,
+        2
+      ],
+      "case": "작년 월 3만~3.5만 달러(11월 4.5만)에서 올해 1월 약 2.5만, 2월 약 2만 달러로 하락. 광고비 월 약 6천 달러",
+      "action": "Meta 광고(Advantage+·리타게팅), Klaviyo 이메일",
+      "cost": "광고비 월 약 6천 달러",
+      "unknown": "마진, 광고 기여 매출",
+      "url": "https://www.reddit.com/r/ecommerce/comments/1rf1f2s/",
+      "source": "r/ecommerce",
+      "date": "2026-02-26",
+      "access": "2026-12-26",
+      "region": "호주(자기 서술)",
+      "level": "기존 직접 사례",
+      "payment": "지출 단서만 확인 · 해당 상품 구매 의사 미확인",
+      "score": 9
+    },
+    {
+      "id": "INT2-13",
+      "title": "광고 효율 하락 지속",
+      "services": [
+        "strategy",
+        "diagnosis",
+        "meta"
+      ],
+      "components": [
+        2,
+        1,
+        2,
+        2,
+        2
+      ],
+      "case": "ROAS가 2.5~3.5배에서 1.5배로 하락. 누적 이익 2만 달러를 300달러대 신제품에 넣었으나 90일간 52건",
+      "action": "소재 50종 이상, 소구점 10개 이상, 타깃 5종 이상, UGC·인플루언서, 마켓플레이스 3곳, 이메일 대행사",
+      "cost": "신제품에 2만 달러. 월 손실 500~1,000달러",
+      "unknown": "실험별 결과 기록 방식",
+      "url": "https://www.reddit.com/r/ecommerce/comments/1qn4eya/",
+      "source": "r/ecommerce",
+      "date": "2026-01-26",
+      "access": "2026-12-26",
+      "region": "싱가포르(자기 서술)",
+      "level": "기존 직접 사례",
+      "payment": "지출 단서만 확인 · 해당 상품 구매 의사 미확인",
+      "score": 9
+    },
+    {
+      "id": "INT2-14",
+      "title": "장바구니 이후 이탈과 1.0 미만 ROAS",
+      "services": [
+        "diagnosis",
+        "renew",
+        "meta"
+      ],
+      "components": [
+        2,
+        1,
+        2,
+        2,
+        2
+      ],
+      "case": "Meta 광고 2,000유로 이상 지출, 판매 20건. 건당 획득 비용 100유로",
+      "action": "UGC 영상 광고",
+      "cost": "광고비 2,000유로 이상/7개월",
+      "unknown": "마진, 결제 단계 세부 수치",
+      "url": "https://community.shopify.com/t/622091",
+      "source": "Ask & Offer",
+      "date": "2026-05-11",
+      "access": "2026-12-26",
+      "region": "불가리아에서 영국으로 판매(자기 서술)",
+      "level": "기존 직접 사례",
+      "payment": "지출 단서만 확인 · 해당 상품 구매 의사 미확인",
+      "score": 9
+    },
+    {
+      "id": "INT2-15",
+      "title": "돈을 내고 시간을 되사려 했으나 검수와 수정에 시간이 더 듦",
+      "services": [
+        "consult",
+        "strategy",
+        "automation"
+      ],
+      "components": [
+        2,
+        1,
+        2,
+        2,
+        2
+      ],
+      "case": "전환 전문가에게 2,500달러(결과물 불만으로 전액 환불), 종합 대행사 월 1만 달러(3~4개월 차에 작업 지연으로 해지), 미디어 바이어 선금 5,000달러(성과 좋던 광고를 중단·재집행해 약 1,400달러가 ROAS 0.2로 소진)",
+      "action": "전문가·대행사·미디어 바이어 순차 고용과 해지",
+      "cost": "2,500달러 + 월 1만 달러 수개월 + 5,000달러(자기 서술)",
+      "unknown": "매출 규모, 상대방 입장",
+      "url": "https://www.reddit.com/r/ecommerce/comments/1viqs3c/",
+      "source": "r/ecommerce",
+      "date": "2026-08-08",
+      "access": "2026-12-26",
+      "region": "미확인(영어권 커뮤니티)",
+      "level": "기존 직접 사례",
+      "payment": "지출 단서만 확인 · 해당 상품 구매 의사 미확인",
+      "score": 9
+    },
+    {
+      "id": "INT2-17",
+      "title": "광고가 크게 적자",
+      "services": [
+        "consult",
+        "strategy",
+        "diagnosis"
+      ],
+      "components": [
+        2,
+        2,
+        1,
+        2,
+        2
+      ],
+      "case": "출시 2~3일째 일 500달러가 나오자 자금을 대는 창업자가 일 예산을 200달러에서 1,500달러로, 다음 날 5,000달러로 올림. 현재 일 광고비 1.5만~2만 달러에 일 매출 평균 1.5만 달러",
+      "action": "이메일, 교차 판매, 장바구니·구매 후 업셀",
+      "cost": "일 광고비 1.5만~2만 달러",
+      "unknown": "제품 종류, 반복 수익 서비스의 내용, 자금 여력",
+      "url": "https://www.reddit.com/r/ecommerce/comments/1yih7b7/",
+      "source": "r/ecommerce",
+      "date": "2026-12-11",
+      "access": "2026-12-26",
+      "region": "이탈리아 거주 실무자, 미국 창업자 2인(자기 서술)",
+      "level": "기존 직접 사례",
+      "payment": "지출 단서만 확인 · 해당 상품 구매 의사 미확인",
+      "score": 9
+    },
+    {
+      "id": "INT2-18",
+      "title": "광고비가 매출을 초과",
+      "services": [
+        "diagnosis",
+        "strategy",
+        "meta"
+      ],
+      "components": [
+        2,
+        1,
+        2,
+        2,
+        2
+      ],
+      "case": "10월 순매출 약 660달러, Meta 광고비 약 746달러. 일부 광고는 초반에 이익이 나다가 며칠 뒤 전환이 멈춤",
+      "action": "상품·소재·가격·묶음 테스트",
+      "cost": "10월 광고비 약 746달러",
+      "unknown": "12월의 '매출이 나아졌다'는 서술의 근거 수치",
+      "url": "https://community.shopify.com/t/716577",
+      "source": "Store Feedback",
+      "date": "2026-11-15",
+      "access": "2026-12-26",
+      "region": "미국 대상 판매(자기 서술)",
+      "level": "기존 직접 사례",
+      "payment": "지출 단서만 확인 · 해당 상품 구매 의사 미확인",
+      "score": 9
+    },
+    {
+      "id": "KR2-10",
+      "title": "자연 노출이 유지돼도 주문 없이 광고비가 빠르게 소진된다",
+      "services": [
+        "diagnosis",
+        "strategy"
+      ],
+      "components": [
+        2,
+        2,
+        2,
+        1,
+        2
+      ],
+      "case": "최근 1~2주 악화, 오전에 이미 광고비 소진",
+      "action": "자연 노출과 광고 병행",
+      "cost": "금액 미상",
+      "unknown": "노출·클릭 모수와 종일 매출",
+      "url": "https://cafe.naver.com/f-e/cafes/10094408/articles/4134450",
+      "source": "셀러오션",
+      "date": "2026-12-22",
+      "access": "2026-12-26",
+      "region": "대한민국",
+      "level": "기존 직접 사례",
+      "payment": "해당 상품 구매 의사·예산 미확인",
+      "score": 9
+    },
+    {
+      "id": "NEW-05",
+      "title": "광고 교육을 샀는데도 매출이 안 나고, 광고·제안·판매 흐름 중 무엇을 고칠지 모르겠다",
+      "services": [
+        "meta",
+        "diagnosis",
+        "strategy",
+        "landing"
+      ],
+      "components": [
+        2,
+        1,
+        2,
+        2,
+        2
+      ],
+      "case": "영양 교육 판매자가 코칭과 광고에 지출했으나 유료 광고 유입에서 강좌 구매가 없었다. 1:1 서비스 판매 증가는 별도로 보고했다.",
+      "action": "유료 교육·코칭, Meta·Google 광고 및 여러 테스트",
+      "cost": "교육·코칭 약 $5,600; Google $1,100; Meta $1,200",
+      "unknown": "원인·마진·기간별 정확 기여 매출; 광고 교육이 해결책이라는 보장 없음",
+      "url": "https://www.reddit.com/r/FacebookAds/comments/1d7bgcu/",
+      "source": "Reddit r/FacebookAds · Spent $7,000 zero conversions",
+      "date": "2024년 게시물 · 검색 표기",
+      "access": "2026-12-27",
+      "region": "해외",
+      "level": "신규 직접 사례 · 과거",
+      "payment": "관련 교육에 실제 지출 서술 · 재구매 의사 미확인",
+      "score": 9
+    },
+    {
+      "id": "NEW-06",
+      "title": "매출은 나오지만 문의·견적·후속 연락이 대표에게 몰려 더 받을 수 없다",
+      "services": [
+        "consult",
+        "strategy",
+        "automation",
+        "tool"
+      ],
+      "components": [
+        2,
+        2,
+        2,
+        1,
+        2
+      ],
+      "case": "건설·리모델링 사업자가 수익은 나지만 광고를 켜면 문의를 처리하지 못해 다시 끈다고 설명했다.",
+      "action": "광고 중단·재개, 운영 조언자를 찾음",
+      "cost": "누락 매출·대표 투입 시간은 미측정",
+      "unknown": "채용·위임·자동화 중 실제 해결 범위; 자동화만으로 인력 부족 해결 불가",
+      "url": "https://www.reddit.com/r/smallbusiness/comments/1valsnd/",
+      "source": "Reddit r/smallbusiness · Struggling to get out of the weeds",
+      "date": "화면 상대 표기 · 정확 일자 미확인",
+      "access": "2026-12-27",
+      "region": "해외",
+      "level": "신규 직접 사례",
+      "payment": "조언자 탐색 · 실제 구매 미확인",
+      "score": 9
+    },
+    {
+      "id": "INT2-07",
+      "title": "최근 12~18개월 등록 감소, 신규 가입 정체, 긍정 피드백을 준 학부모의 이탈",
+      "services": [
+        "strategy",
+        "diagnosis"
+      ],
+      "components": [
+        2,
+        1,
+        2,
+        1,
+        2
+      ],
+      "case": "여름 캠프 캠페인(전문 영상, 기존 리드 200명 이상 WhatsApp 연락, Meta 타깃 광고, 무료 체험)을 했으나 문의 5~6건, 전환 0건. 대화 중 연락이 끊김",
+      "action": "유료 광고, 후기 영상, 무료 체험과 즉시 후속 연락, 시설 개선, 수업 영상 전송, 가격 할인·분납",
+      "cost": "미확인",
+      "unknown": "지역, 등록 인원, 광고비",
+      "url": "https://www.reddit.com/r/smallbusiness/comments/1v89gcf/",
+      "source": "r/smallbusiness",
+      "date": "2026-07-27",
+      "access": "2026-12-26",
+      "region": "미확인",
+      "level": "기존 직접 사례",
+      "payment": "해당 상품 구매 의사·예산 미확인",
+      "score": 8
+    },
+    {
+      "id": "INT2-08",
+      "title": "유입 대비 예약 전환이 극히 낮음. 예약 고객이 광고에서 왔는지도 모름",
+      "services": [
+        "diagnosis",
+        "landing",
+        "web"
+      ],
+      "components": [
+        2,
+        1,
+        1,
+        2,
+        2
+      ],
+      "case": "12월에 Facebook·Instagram 광고 약 175유로로 예약 페이지 방문 3,200회, 예약 1건. WhatsApp 연결 광고는 30유로 상담료를 말하면 사람들이 사라짐. 예약한 1명은 지금까지 460유로를 지불",
+      "action": "유료 광고, WhatsApp 연결 광고, 예약 단계 추적 도입",
+      "cost": "광고비 약 175유로. WhatsApp 응대에 '며칠'",
+      "unknown": "광고 외 유입 경로별 예약 수",
+      "url": "https://www.reddit.com/r/smallbusiness/comments/1yrot75/",
+      "source": "r/smallbusiness",
+      "date": "2026-12-23",
+      "access": "2026-12-26",
+      "region": "스페인(자기 서술)",
+      "level": "기존 직접 사례",
+      "payment": "지출 단서만 확인 · 해당 상품 구매 의사 미확인",
+      "score": 8
+    },
+    {
+      "id": "INT2-10",
+      "title": "테마 교체 후 매출 감소",
+      "services": [
+        "renew",
+        "diagnosis"
+      ],
+      "components": [
+        2,
+        1,
+        1,
+        2,
+        2
+      ],
+      "case": "새 테마로 교체한 뒤 최근 30일 매출 30% 감소, 방문자 5% 감소",
+      "action": "테마 교체(속도 개선 목적)",
+      "cost": "미확인",
+      "unknown": "교체 날짜, 전환율",
+      "url": "https://community.shopify.com/t/628486",
+      "source": "Store Feedback",
+      "date": "2026-05-21",
+      "access": "2026-12-26",
+      "region": "미국 캘리포니아산 상품(자기 서술)",
+      "level": "기존 직접 사례",
+      "payment": "해당 상품 구매 의사·예산 미확인",
+      "score": 8
+    },
+    {
+      "id": "INT2-11",
+      "title": "유입 급증과 전환율 하락이 동시에 발생",
+      "services": [
+        "diagnosis",
+        "renew",
+        "detail"
+      ],
+      "components": [
+        2,
+        1,
+        1,
+        2,
+        2
+      ],
+      "case": "최근 30일 세션 4,459(이전 705), 주문 2건, 이탈률 90%. 후속 글에서 가격 통일, 보증 설명, 배송 규칙 등 수정 완료 항목과 미완 항목을 공개",
+      "action": "커뮤니티 의견을 받아 상품 선택 단순화와 신뢰 요소 수정",
+      "cost": "미확인",
+      "unknown": "유입 출처, 광고비",
+      "url": "https://community.shopify.com/t/734264",
+      "source": "Shopify Discussion",
+      "date": "2026-12-14",
+      "access": "2026-12-26",
+      "region": "미확인(영어·중국어 게시판 병행)",
+      "level": "기존 직접 사례",
+      "payment": "해당 상품 구매 의사·예산 미확인",
+      "score": 8
+    },
+    {
+      "id": "INT2-16",
+      "title": "성장이 원하는 만큼 빠르지 않고 대행사가 바빠 보임. 계정 접근권이 없어 묶인 느낌",
+      "services": [
+        "consult",
+        "meta",
+        "automation"
+      ],
+      "components": [
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "case": "대행사에 월 3,500달러(SEO·PPC·지역 SEO·이메일 등), 광고비 월 약 1만 달러. 2년 전 대행사가 모든 계정을 세팅했고 본인은 전체 접근 권한이 없음. Meta에서 찾은 업체가 7,500달러 일회성으로 계정 이전과 교육을 제안",
+      "action": "새 업체와 협의 중",
+      "cost": "대행 수수료 월 3,500달러, 광고비 월 약 1만 달러, 제안가 7,500달러",
+      "unknown": "업종, 채널별 성과",
+      "url": "https://www.reddit.com/r/smallbusiness/comments/1v83u2r/",
+      "source": "r/smallbusiness",
+      "date": "2026-07-27",
+      "access": "2026-12-26",
+      "region": "미확인(영어권 커뮤니티)",
+      "level": "기존 직접 사례",
+      "payment": "지출 단서만 확인 · 해당 상품 구매 의사 미확인",
+      "score": 8
+    },
+    {
+      "id": "KR2-06",
+      "title": "방문은 유지되는데 전환이 줄어 증액이 맞는지 판단하기 어렵다",
+      "services": [
+        "diagnosis",
+        "strategy",
+        "meta",
+        "renew"
+      ],
+      "components": [
+        2,
+        1,
+        2,
+        1,
+        2
+      ],
+      "case": "하루 약 500명 유입 유지 중 전환 급감 보고",
+      "action": "복수 광고와 구매 링크 운영, 보고서 비교 및 전화 상담",
+      "cost": "매출 약 10% 광고, 애드부스트 일 2만 원",
+      "unknown": "매출과 전환 감소율 혼용",
+      "url": "https://www.i-boss.co.kr/ab-2110-32586",
+      "source": "아이보스 질문답변",
+      "date": "2026-05-19",
+      "access": "2026-12-26",
+      "region": "대한민국",
+      "level": "기존 직접 사례",
+      "payment": "지출 단서만 확인 · 해당 상품 구매 의사 미확인",
+      "score": 8
+    },
+    {
+      "id": "KR2-12",
+      "title": "적은 구매 자료로 사흘 만에 소재를 중단해도 될지 모른다",
+      "services": [
+        "meta",
+        "diagnosis"
+      ],
+      "components": [
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "case": "일주일 판촉 중 3일쯤 저성과 소재 중단",
+      "action": "커피·음료 타겟 분리, 세트별 소재 약 3개 비교 후 축소",
+      "cost": "주 약 30만 원 집행, 월 150만 원 이내 예산",
+      "unknown": "실제 구매 건수와 손익",
+      "url": "https://www.i-boss.co.kr/ab-2110-33191",
+      "source": "아이보스 질문답변",
+      "date": "2026-09-29",
+      "access": "2026-12-26",
+      "region": "대한민국",
+      "level": "기존 직접 사례",
+      "payment": "지출 단서만 확인 · 해당 상품 구매 의사 미확인",
+      "score": 8
+    },
+    {
+      "id": "KR2-13",
+      "title": "조회·클릭·전환을 확인했지만 광고비가 적절한지 판단하기 어렵다",
+      "services": [
+        "consult",
+        "diagnosis"
+      ],
+      "components": [
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "case": "약 14일간 조회 11만, 클릭 500, 전환 3 보고",
+      "action": "네이버 광고 집행 후 수치 대조",
+      "cost": "약 14일 약 100만 원",
+      "unknown": "전환의 정의와 객단가",
+      "url": "https://www.i-boss.co.kr/ab-2110-33413",
+      "source": "아이보스 질문답변",
+      "date": "2026-11-18",
+      "access": "2026-12-26",
+      "region": "대한민국",
+      "level": "기존 직접 사례",
+      "payment": "지출 단서만 확인 · 해당 상품 구매 의사 미확인",
+      "score": 8
+    },
+    {
+      "id": "KR2-15",
+      "title": "주력 상품 철수 후 과거에 효과가 낮던 활동을 다시 할지 고민한다",
+      "services": [
+        "consult",
+        "strategy"
+      ],
+      "components": [
+        2,
+        2,
+        1,
+        1,
+        2
+      ],
+      "case": "해외 재판매 정황 발견 후 로켓그로스 전량 반출",
+      "action": "광고 병행, 맘카페 중단과 체험단 축소, 타 플랫폼 시험",
+      "cost": "미상",
+      "unknown": "반출 후 실적과 순이익",
+      "url": "https://www.i-boss.co.kr/ab-2110-33328",
+      "source": "아이보스 질문답변",
+      "date": "2026-11-02",
+      "access": "2026-12-26",
+      "region": "대한민국",
+      "level": "기존 직접 사례",
+      "payment": "해당 상품 구매 의사·예산 미확인",
+      "score": 8
+    },
+    {
+      "id": "INT2-01",
+      "title": "관심 표명과 실제 입점 사이의 차이. 계절 상품의 발주 시점을 모름",
+      "services": [
+        "consult",
+        "strategy"
+      ],
+      "components": [
+        1,
+        1,
+        2,
+        1,
+        2
+      ],
+      "case": "작년에 지역 소매점에 집중해 접촉했으나 관심은 많았어도 실제 입점은 1곳. 그 매장은 판매에 만족해 올해 더 일찍 더 많이 주문하려 함(댓글)",
+      "action": "지역 소매점 접촉, 행사 판매",
+      "cost": "미확인",
+      "unknown": "제품 종류, 가격, 접촉한 매장 수, 매출",
+      "url": "https://www.reddit.com/r/smallbusiness/comments/1s7u2bi/",
+      "source": "r/smallbusiness",
+      "date": "2026-03-30",
+      "access": "2026-12-26",
+      "region": "미국(자기 서술)",
+      "level": "기존 직접 사례",
+      "payment": "해당 상품 구매 의사·예산 미확인",
+      "score": 7
+    },
+    {
+      "id": "INT2-05",
+      "title": "유입 증가 대비 낮은 전환",
+      "services": [
+        "diagnosis",
+        "renew",
+        "detail"
+      ],
+      "components": [
+        1,
+        1,
+        2,
+        1,
+        2
+      ],
+      "case": "사이트·상세페이지·내비게이션·배송 제안·제작자 소개를 개선했지만 전환율이 약 0.43%에 머묾",
+      "action": "카피 직접 작성, 사이트 구조와 배송 제안 개선",
+      "cost": "광고 예산 거의 0달러. 투입 시간은 '많이'라고만 서술",
+      "unknown": "매출액, 유입 경로별 구성",
+      "url": "https://www.reddit.com/r/ecommerce/comments/1y335n4/",
+      "source": "r/ecommerce",
+      "date": "2026-11-22",
+      "access": "2026-12-26",
+      "region": "미확인(영어권 커뮤니티)",
+      "level": "기존 직접 사례",
+      "payment": "지출 단서만 확인 · 해당 상품 구매 의사 미확인",
+      "score": 7
+    },
+    {
+      "id": "INT2-06",
+      "title": "결제 도달 후 구매 완료가 낮음",
+      "services": [
+        "diagnosis",
+        "renew"
+      ],
+      "components": [
+        2,
+        1,
+        1,
+        1,
+        2
+      ],
+      "case": "Meta 광고·오가닉 콘텐츠·협업으로 하루 200~300세션을 만들었으나 결제 페이지에서 다수가 멈춤",
+      "action": "무료 배송, 여러 결제 수단",
+      "cost": "미확인",
+      "unknown": "광고비, 기간",
+      "url": "https://www.reddit.com/r/shopify/comments/1w62ntq/",
+      "source": "r/shopify",
+      "date": "2026-09-03",
+      "access": "2026-12-26",
+      "region": "EU·미국 대상(자기 서술), 이탈리아 도메인",
+      "level": "기존 직접 사례",
+      "payment": "해당 상품 구매 의사·예산 미확인",
+      "score": 7
+    },
+    {
+      "id": "KR2-01",
+      "title": "출시했지만 오류 점검과 첫 유료 유입 중 무엇을 먼저 할지 정하지 못했다",
+      "services": [
+        "consult",
+        "strategy"
+      ],
+      "components": [
+        2,
+        1,
+        1,
+        1,
+        2
+      ],
+      "case": "출시 후 외부 사용자 0명, 간헐적 오류",
+      "action": "출시 후 내부 모니터링",
+      "cost": "미상",
+      "unknown": "무료 체험은 검토 단계",
+      "url": "https://www.i-boss.co.kr/ab-2110-32768",
+      "source": "아이보스 질문답변",
+      "date": "2026-06-20",
+      "access": "2026-12-26",
+      "region": "대한민국",
+      "level": "기존 직접 사례",
+      "payment": "해당 상품 구매 의사·예산 미확인",
+      "score": 7
+    },
+    {
+      "id": "KR2-04",
+      "title": "자사몰을 만들고 광고도 했지만 이후 운영 순서를 모른다",
+      "services": [
+        "consult",
+        "diagnosis",
+        "strategy",
+        "shop",
+        "meta"
+      ],
+      "components": [
+        2,
+        1,
+        1,
+        1,
+        2
+      ],
+      "case": "기존 매출 변동 뒤 자사몰 시험",
+      "action": "카페24 구축과 인스타 광고 시도",
+      "cost": "미상",
+      "unknown": "상품군과 자사몰 성과",
+      "url": "https://www.i-boss.co.kr/ab-2110-31977",
+      "source": "아이보스 질문답변",
+      "date": "2026-02-16",
+      "access": "2026-12-26",
+      "region": "대한민국",
+      "level": "기존 직접 사례",
+      "payment": "해당 상품 구매 의사·예산 미확인",
+      "score": 7
+    },
+    {
+      "id": "KR2-05",
+      "title": "행사 유입은 늘어도 가입과 주문이 없는 이유를 모른다",
+      "services": [
+        "diagnosis",
+        "landing",
+        "detail"
+      ],
+      "components": [
+        2,
+        1,
+        1,
+        1,
+        2
+      ],
+      "case": "행사일 방문 증가, 가입·구매 모두 0건",
+      "action": "메타와 인스타 광고, 채널톡 알림 병행",
+      "cost": "미상",
+      "unknown": "방문 모수와 이탈 위치",
+      "url": "https://www.i-boss.co.kr/ab-2110-33417",
+      "source": "아이보스 질문답변",
+      "date": "2026-11-18",
+      "access": "2026-12-26",
+      "region": "대한민국",
+      "level": "기존 직접 사례",
+      "payment": "해당 상품 구매 의사·예산 미확인",
+      "score": 7
+    },
+    {
+      "id": "KR2-08",
+      "title": "결제 누락이 보여 현 플랫폼에서 이탈을 파악할 수 있을지 불확실하다",
+      "services": [
+        "diagnosis",
+        "renew",
+        "shop"
+      ],
+      "components": [
+        2,
+        1,
+        1,
+        1,
+        2
+      ],
+      "case": "비용 절약 위해 선택한 몰에서 간편결제 집계 누락 보고",
+      "action": "식스샵 이용 후 GA4 측정 범위 확인, 대안 비교",
+      "cost": "미상",
+      "unknown": "설정 상태와 누락 규모",
+      "url": "https://www.i-boss.co.kr/ab-2110-33238",
+      "source": "아이보스 질문답변",
+      "date": "2026-10-14",
+      "access": "2026-12-26",
+      "region": "대한민국",
+      "level": "기존 직접 사례",
+      "payment": "해당 상품 구매 의사·예산 미확인",
+      "score": 7
+    },
+    {
+      "id": "KR2-09",
+      "title": "집중한 판매처와 성장한 판매처가 다르다",
+      "services": [
+        "consult",
+        "strategy"
+      ],
+      "components": [
+        1,
+        1,
+        2,
+        1,
+        2
+      ],
+      "case": "스마트스토어에 활동 집중했지만 로켓배송만 상승",
+      "action": "리뷰·톡톡 행사와 유튜브 고정 댓글, 쿠팡도 광고",
+      "cost": "미상",
+      "unknown": "채널 간 고객 이동 미상",
+      "url": "https://www.i-boss.co.kr/ab-2110-33521",
+      "source": "아이보스 질문답변",
+      "date": "2026-12-14",
+      "access": "2026-12-26",
+      "region": "대한민국",
+      "level": "기존 직접 사례",
+      "payment": "해당 상품 구매 의사·예산 미확인",
+      "score": 7
+    },
+    {
+      "id": "KR2-11",
+      "title": "매출이 더 큰 판매처의 수수료 때문에 유지할지 결정하기 어렵다",
+      "services": [
+        "consult",
+        "strategy",
+        "shop"
+      ],
+      "components": [
+        1,
+        1,
+        2,
+        1,
+        2
+      ],
+      "case": "오늘의집 매출이 더 높지만 수수료 부담",
+      "action": "두 채널 동시 운영",
+      "cost": "미상",
+      "unknown": "수수료율과 순이익",
+      "url": "https://www.i-boss.co.kr/ab-2110-33438",
+      "source": "아이보스 질문답변",
+      "date": "2026-11-23",
+      "access": "2026-12-26",
+      "region": "대한민국",
+      "level": "기존 직접 사례",
+      "payment": "해당 상품 구매 의사·예산 미확인",
+      "score": 7
+    },
+    {
+      "id": "KR2-14",
+      "title": "협찬을 장기화할 때 반복 외주비와 직접 관리 부담을 비교하기 어렵다",
+      "services": [
+        "reels",
+        "automation",
+        "tool"
+      ],
+      "components": [
+        1,
+        1,
+        2,
+        1,
+        2
+      ],
+      "case": "일회성 외주에서 장기 운영 검토",
+      "action": "협력사 이용 후 계정 직접 섭외와 카페 모집 조사",
+      "cost": "미상",
+      "unknown": "견적과 투입 시간",
+      "url": "https://www.i-boss.co.kr/ab-2110-33560",
+      "source": "아이보스 질문답변",
+      "date": "2026-12-24",
+      "access": "2026-12-26",
+      "region": "대한민국",
+      "level": "기존 직접 사례",
+      "payment": "해당 상품 구매 의사·예산 미확인",
+      "score": 7
+    },
+    {
+      "id": "KR2-20",
+      "title": "호의적인 반응만으로 실제 사갈 메뉴를 고르기 어렵다",
+      "services": [
+        "diagnosis",
+        "strategy"
+      ],
+      "components": [
+        1,
+        1,
+        2,
+        1,
+        2
+      ],
+      "case": "입에 맞는다는 반응이 구매로 이어지지 않고 폐기가 많았음",
+      "action": "상권을 살펴보고 밀키트 메뉴로 어묵탕 제작",
+      "cost": "미확인",
+      "unknown": "관찰 표본과 변경 후 판매 실적",
+      "url": "https://cafe.naver.com/f-e/cafes/23611966/articles/3802398",
+      "source": "아프니까 사장이다",
+      "date": "2026-11-21",
+      "access": "2026-12-26",
+      "region": "대한민국",
+      "level": "기존 직접 사례",
+      "payment": "해당 상품 구매 의사·예산 미확인",
+      "score": 7
+    },
+    {
+      "id": "NEW-03",
+      "title": "출시용 랜딩페이지를 혼자 만들다가 막히고, 외주 후 직접 수정할 수 있을지도 모르겠다",
+      "services": [
+        "landing",
+        "web"
+      ],
+      "components": [
+        2,
+        1,
+        1,
+        1,
+        2
+      ],
+      "case": "소규모 웹서비스 팀의 마케터가 출시·광고용 소개 페이지를 제작하지만 웹 디자인 경험과 내부 여력이 부족했다.",
+      "action": "Wix로 직접 제작, 외주 및 향후 수정 가능 여부 질문",
+      "cost": "학습·제작 시간 소모, 금액 미확인",
+      "unknown": "납기·견적·최종 발주·완료 여부; 2021년 사례",
+      "url": "https://www.i-boss.co.kr/ab-2110-13571",
+      "source": "아이보스 · 랜딩페이지 제작",
+      "date": "2021-10-27",
+      "access": "2026-12-27",
+      "region": "대한민국",
+      "level": "신규 직접 사례 · 과거",
+      "payment": "외주 검토 · 실제 결제 미확인",
+      "score": 7
+    },
+    {
+      "id": "NEW-04",
+      "title": "촬영은 필요하지만 계속 감당할 수 있는 견적과 범위를 정하기 어렵다",
+      "services": [
+        "photo",
+        "consult"
+      ],
+      "components": [
+        1,
+        1,
+        2,
+        1,
+        2
+      ],
+      "case": "생활용품 업체가 기존 촬영자의 폐업 이후 60개 상품·120장에 약 $15,000 견적을 받아 비교했다.",
+      "action": "기존 전문 촬영 이용, 새 촬영자 견적 비교",
+      "cost": "약 $15,000은 받은 견적이며 지출액 아님",
+      "unknown": "통화 명시·최종 계약·촬영 효과의 독립 검증",
+      "url": "https://www.reddit.com/r/ausbusiness/comments/1rj9vfw/",
+      "source": "Reddit r/ausbusiness · Product photography",
+      "date": "화면 상대 표기 · 정확 일자 미확인",
+      "access": "2026-12-27",
+      "region": "해외",
+      "level": "신규 직접 사례",
+      "payment": "전문 촬영 기존 이용·유료 의향 직접 표현 · 당사 가격 수용 미확인",
+      "score": 7
+    },
+    {
+      "id": "INT2-09",
+      "title": "자사몰 판매 부진",
+      "services": [
+        "diagnosis",
+        "strategy",
+        "shop"
+      ],
+      "components": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "case": "Vinted에서 수백 건 판매, Shopify는 몇 건",
+      "action": "최근 웨딩 문구로 사업 초점 전환",
+      "cost": "미확인",
+      "unknown": "자사몰 세션 수, 가격 차이",
+      "url": "https://community.shopify.com/t/671921",
+      "source": "Shopify Discussion",
+      "date": "2026-08-23",
+      "access": "2026-12-26",
+      "region": "영국(자기 서술)",
+      "level": "기존 직접 사례",
+      "payment": "해당 상품 구매 의사·예산 미확인",
+      "score": 6
+    },
+    {
+      "id": "KR2-19",
+      "title": "고객군은 떠올렸지만 그들이 모인 곳에 홍보 글을 올리기 어렵다",
+      "services": [
+        "consult",
+        "strategy"
+      ],
+      "components": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "case": "약 4만 원의 총판매액이 지인 구매였음",
+      "action": "스토어와 인스타 운영, 광고 대행 조사",
+      "cost": "개점 약 한 달, 대행 지출 미확인",
+      "unknown": "방문 수와 비지인 주문 수",
+      "url": "https://cafe.naver.com/f-e/cafes/10094408/articles/4124105",
+      "source": "셀러오션",
+      "date": "2026-11-18",
+      "access": "2026-12-26",
+      "region": "대한민국",
+      "level": "기존 직접 사례",
+      "payment": "해당 상품 구매 의사·예산 미확인",
+      "score": 6
+    },
+    {
+      "id": "KR2-21",
+      "title": "외부 구매가 없는 이유를 설명과 가격·구성 중 어디에서 찾아야 할지 모른다",
+      "services": [
+        "diagnosis",
+        "strategy",
+        "detail"
+      ],
+      "components": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "case": "주문이 없다고 표현했으나 가족 구매 리뷰는 존재",
+      "action": "상품 등록과 홍보, 체험단은 예정",
+      "cost": "미확인",
+      "unknown": "실제 방문 수와 가족 외 주문 수",
+      "url": "https://cafe.naver.com/f-e/cafes/10094408/articles/4035124",
+      "source": "셀러오션",
+      "date": "2026-04-04",
+      "access": "2026-12-26",
+      "region": "대한민국",
+      "level": "기존 직접 사례",
+      "payment": "해당 상품 구매 의사·예산 미확인",
+      "score": 6
+    },
+    {
+      "id": "KR2-22",
+      "title": "검색 순위와 방문 정보만으로 변경할 상품 정보를 정하기 어렵다",
+      "services": [
+        "diagnosis",
+        "detail"
+      ],
+      "components": [
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "case": "하루 방문 약 70명인데 지인 외 구매는 거의 없음",
+      "action": "판매 중 검색 순위와 방문·구매 관찰",
+      "cost": "개점 두 달 조금 넘음, 지출 미확인",
+      "unknown": "관측 기간과 변경 실험 여부",
+      "url": "https://cafe.naver.com/f-e/cafes/10094408/articles/4123456",
+      "source": "셀러오션",
+      "date": "2026-11-16",
+      "access": "2026-12-26",
+      "region": "대한민국",
+      "level": "기존 직접 사례",
+      "payment": "해당 상품 구매 의사·예산 미확인",
+      "score": 6
+    },
+    {
+      "id": "NEW-07",
+      "title": "홈페이지 방문은 생기지만 문의가 없고, 설명과 동선 중 무엇이 문제인지 모르겠다",
+      "services": [
+        "web",
+        "diagnosis",
+        "landing"
+      ],
+      "components": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "case": "웹사이트 운영자가 한 주 방문자 400명에도 문의가 없다며 정보·이동 경로 점검을 요청했다.",
+      "action": "사이트 공개 후 피드백 요청",
+      "cost": "방문자 400명 서술, 지출 미확인",
+      "unknown": "본문 이후 현재 신규 고객을 받지 않는다는 설명도 있어 상황 해석 주의; 과거 사례",
+      "url": "https://www.reddit.com/r/smallbusiness/comments/ssd6oo/",
+      "source": "Reddit r/smallbusiness · Help! Why are we not getting inquiries?",
+      "date": "2022년 게시물 · 검색 표기",
+      "access": "2026-12-27",
+      "region": "해외",
+      "level": "보조 · 맥락 제한",
+      "payment": "제작·진단 구매 의사 미확인",
+      "score": 6
+    },
+    {
+      "id": "NEW-09",
+      "title": "결제 설정을 했는데 구매 버튼이 안 보여 판매를 시작할 수 없다",
+      "services": [
+        "shop",
+        "renew"
+      ],
+      "components": [
+        2,
+        0,
+        0,
+        2,
+        2
+      ],
+      "case": "상품 페이지의 장바구니 버튼이 없어서 수시간 해결법을 찾았다. 댓글 안내로 수정했다고 작성자가 확인했다.",
+      "action": "챗봇·YouTube 탐색 후 커뮤니티에서 해결",
+      "cost": "수시간 소모",
+      "unknown": "이미 해결된 개별 설정 문제; 전체 제작·리뉴얼 구매 필요로 확대하지 않음",
+      "url": "https://www.reddit.com/r/shopify/comments/1llmig2/",
+      "source": "Reddit r/shopify · Unable to activate shopping",
+      "date": "2025년 게시물 · 검색 표기",
+      "access": "2026-12-27",
+      "region": "해외",
+      "level": "신규 직접 사례 · 해결됨",
+      "payment": "유료 해결 없이 수정 완료",
+      "score": 6
+    },
+    {
+      "id": "NEW-01",
+      "title": "신규 브랜드는 자사몰부터 만들어야 할지, 기존 판매처에서 먼저 검증해야 할지 모르겠다",
+      "services": [
+        "consult",
+        "strategy",
+        "shop",
+        "meta"
+      ],
+      "components": [
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "case": "기존 브랜드 운영자가 헤어 제품 3종 출시를 준비하며 자사몰+메타와 스마트스토어 연동 광고를 비교했다.",
+      "action": "광고 연동 도구 조사와 커뮤니티 질문",
+      "cost": "실제 집행액 미확인",
+      "unknown": "제작 예산·출시일·신규 상품의 실제 수요",
+      "url": "https://www.i-boss.co.kr/ab-2110-33470",
+      "source": "아이보스 · 신규 브랜드 오픈 시 자사몰 제작",
+      "date": "2026-11-30",
+      "access": "2026-12-27",
+      "region": "대한민국",
+      "level": "신규 직접 사례",
+      "payment": "제작 검토 · 계약·지불 의사 미확인",
+      "score": 4
+    },
+    {
+      "id": "KR2-02",
+      "title": "개점 초기라 캠페인 목표를 정할 고객 행동 기록이 부족하다",
+      "services": [
+        "consult",
+        "strategy",
+        "meta"
+      ],
+      "components": [
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "case": "리뷰와 팔로워가 적은 채로 홈페이지 유입 계획",
+      "action": "개점 후 초기 반응 점검, 내부 인지도 목표 논의",
+      "cost": "미상",
+      "unknown": "실집행과 문의 수",
+      "url": "https://www.i-boss.co.kr/ab-2110-33373",
+      "source": "아이보스 질문답변",
+      "date": "2026-11-09",
+      "access": "2026-12-26",
+      "region": "대한민국",
+      "level": "기존 직접 사례",
+      "payment": "해당 상품 구매 의사·예산 미확인",
+      "score": 3
+    },
+    {
+      "id": "KR2-03",
+      "title": "후기 목표를 정하지 못해 모집을 한꺼번에 할지 나눌지 고민한다",
+      "services": [
+        "consult",
+        "reels"
+      ],
+      "components": [
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "case": "개점 후 모집 업체 탐색",
+      "action": "체험단 위탁 범위 조사",
+      "cost": "미상",
+      "unknown": "업종과 모집 실행 여부",
+      "url": "https://www.ppomppu.co.kr/zboard/view.php?id=soho&no=29417",
+      "source": "뽐뿌 창업/자영업",
+      "date": "2026-12-23",
+      "access": "2026-12-26",
+      "region": "대한민국",
+      "level": "기존 직접 사례",
+      "payment": "해당 상품 구매 의사·예산 미확인",
+      "score": 3
+    },
+    {
+      "id": "H-01",
+      "title": "브랜딩을 로고·디자인으로만 이해해 고객·선택 이유·메시지의 기준이 없다",
+      "services": [
+        "diagnosis",
+        "strategy"
+      ],
+      "components": null,
+      "case": "기존 전략 또는 리건이 정의한 타겟에서 출발한 가설",
+      "action": "직접 고객 인터뷰 대기",
+      "cost": "미측정",
+      "unknown": "브랜딩 이해 수준과 결정 과정을 직접 확인하는 인터뷰가 필요하다.",
+      "url": "",
+      "source": "기존 전략·사용자 설명",
+      "date": "2026-12-27",
+      "access": "2026-12-27",
+      "region": "미정",
+      "level": "가설 · 직접 근거 보완 필요",
+      "payment": "지불 의사 미확인",
+      "score": null
+    },
+    {
+      "id": "H-02",
+      "title": "고객조사·마케팅 퍼널을 모르고 익숙한 방식과 감으로 사업을 결정한다",
+      "services": [
+        "consult",
+        "diagnosis",
+        "strategy"
+      ],
+      "components": null,
+      "case": "기존 전략 또는 리건이 정의한 타겟에서 출발한 가설",
+      "action": "직접 고객 인터뷰 대기",
+      "cost": "미측정",
+      "unknown": "사용자 타겟 가설. 기존 사례의 판단 곤란만으로 지식 부족을 원인으로 확정할 수 없다.",
+      "url": "",
+      "source": "기존 전략·사용자 설명",
+      "date": "2026-12-27",
+      "access": "2026-12-27",
+      "region": "미정",
+      "level": "가설 · 직접 근거 보완 필요",
+      "payment": "지불 의사 미확인",
+      "score": null
+    },
+    {
+      "id": "H-03",
+      "title": "자사몰을 옮길 때 고객·주문·상품 데이터와 검색 유입을 잃을까 걱정된다",
+      "services": [
+        "renew"
+      ],
+      "components": null,
+      "case": "기존 전략 또는 리건이 정의한 타겟에서 출발한 가설",
+      "action": "직접 고객 인터뷰 대기",
+      "cost": "미측정",
+      "unknown": "이관 범위는 서비스 설명에 있지만, 이번 타겟의 직접 경험 근거는 보완해야 한다.",
+      "url": "",
+      "source": "기존 전략·사용자 설명",
+      "date": "2026-12-27",
+      "access": "2026-12-27",
+      "region": "미정",
+      "level": "가설 · 직접 근거 보완 필요",
+      "payment": "지불 의사 미확인",
+      "score": null
+    },
+    {
+      "id": "H-04",
+      "title": "사진에 차별점·사용 장면이 안 담겨 상세페이지와 광고에 쓸 자료가 부족하다",
+      "services": [
+        "photo",
+        "detail",
+        "landing"
+      ],
+      "components": null,
+      "case": "기존 전략 또는 리건이 정의한 타겟에서 출발한 가설",
+      "action": "직접 고객 인터뷰 대기",
+      "cost": "미측정",
+      "unknown": "촬영비 사례와는 다른 문제다. 실제 재촬영 기록·빠진 컷·제작 지연 확인이 필요하다.",
+      "url": "",
+      "source": "기존 전략·사용자 설명",
+      "date": "2026-12-27",
+      "access": "2026-12-27",
+      "region": "미정",
+      "level": "가설 · 직접 근거 보완 필요",
+      "payment": "지불 의사 미확인",
+      "score": null
+    },
+    {
+      "id": "H-05",
+      "title": "내 브랜드에 맞는 릴스 레퍼런스와 분석을 찾는 데 시간이 오래 걸린다",
+      "services": [
+        "reels"
+      ],
+      "components": null,
+      "case": "기존 전략 또는 리건이 정의한 타겟에서 출발한 가설",
+      "action": "직접 고객 인터뷰 대기",
+      "cost": "미측정",
+      "unknown": "기존 서비스 가설. 최근 탐색 과정·소요 시간·기존 유료 도구 사용 기록 확인이 필요하다.",
+      "url": "",
+      "source": "기존 전략·사용자 설명",
+      "date": "2026-12-27",
+      "access": "2026-12-27",
+      "region": "미정",
+      "level": "가설 · 직접 근거 보완 필요",
+      "payment": "지불 의사 미확인",
+      "score": null
+    },
+    {
+      "id": "H-06",
+      "title": "반복 작업을 자동화하고 싶지만 진단·기획·개발 중 어디부터 맡길지 모르겠다",
+      "services": [
+        "automation",
+        "tool"
+      ],
+      "components": null,
+      "case": "기존 전략 또는 리건이 정의한 타겟에서 출발한 가설",
+      "action": "직접 고객 인터뷰 대기",
+      "cost": "미측정",
+      "unknown": "대표 병목 사례만으로 자동화 적합성을 확정할 수 없다. 실제 반복 작업과 예외 처리·시간 기록이 필요하다.",
+      "url": "",
+      "source": "기존 전략·사용자 설명",
+      "date": "2026-12-27",
+      "access": "2026-12-27",
+      "region": "미정",
+      "level": "가설 · 직접 근거 보완 필요",
+      "payment": "지불 의사 미확인",
+      "score": null
+    },
+    {
+      "id": "H-07",
+      "title": "사업 방향은 정했지만 제작·운영 담당자에게 전달할 실행 기준이 없다",
+      "services": [
+        "strategy",
+        "web",
+        "shop",
+        "landing",
+        "detail"
+      ],
+      "components": null,
+      "case": "기존 전략 또는 리건이 정의한 타겟에서 출발한 가설",
+      "action": "직접 고객 인터뷰 대기",
+      "cost": "미측정",
+      "unknown": "기존 전략의 실행 정렬 가설. 실제 재작업·전달 자료·일정 손실 확인이 필요하다.",
+      "url": "",
+      "source": "기존 전략·사용자 설명",
+      "date": "2026-12-27",
+      "access": "2026-12-27",
+      "region": "미정",
+      "level": "가설 · 직접 근거 보완 필요",
+      "payment": "지불 의사 미확인",
+      "score": null
+    },
+    {
+      "id": "NEW-02",
+      "title": "광고 예산을 어떻게 나누고, 언제 성과가 좋은 소재에 집중할지 모르겠다",
+      "services": [
+        "meta",
+        "diagnosis"
+      ],
+      "components": null,
+      "case": "일 3만원·5만원 예산 조건별로 ABO에서 CBO로 바꾸는 판단 기준을 질문했다.",
+      "action": "여러 글을 읽고 구체적인 경험을 요청",
+      "cost": "질문에 제시한 예산이며 실집행액 미확인",
+      "unknown": "사업 운영 주체·상품·실집행 여부",
+      "url": "https://www.i-boss.co.kr/ab-2110-33551",
+      "source": "아이보스 · 메타광고 세팅하다가 어려운점이 많습니다",
+      "date": "2026-12-21",
+      "access": "2026-12-27",
+      "region": "대한민국",
+      "level": "보조 · 운영 주체 미확인",
+      "payment": "교육 구매 의사 미확인",
+      "score": null
+    },
+    {
+      "id": "NEW-08",
+      "title": "쇼핑몰 제작 도구를 익히는 데 막혀 오픈 준비가 진전되지 않는다",
+      "services": [
+        "shop"
+      ],
+      "components": null,
+      "case": "Shopify 초보 이용자가 스스로 사이트를 구축하기 어렵다고 도움을 요청했다.",
+      "action": "도구와 학습 경로 탐색",
+      "cost": "미확인",
+      "unknown": "판매할 상품과 기존 사업 여부가 확인되지 않아 핵심 타겟 근거로 쓰지 않음",
+      "url": "https://www.reddit.com/r/shopify/comments/1wot7rf/",
+      "source": "Reddit r/shopify · struggling with website setup",
+      "date": "화면 상대 표기 · 정확 일자 미확인",
+      "access": "2026-12-27",
+      "region": "해외",
+      "level": "보조 · 상품 준비 미확인",
+      "payment": "제작 구매 의사 미확인",
+      "score": null
+    },
+    {
+      "id": "NEW-10",
+      "title": "리뉴얼 후 구매 동선이 나빠졌는데 전체 수치만 봐서는 원인을 찾기 어렵다",
+      "services": [
+        "renew",
+        "detail",
+        "diagnosis"
+      ],
+      "components": null,
+      "case": "댓글 작성자는 리뉴얼 후 상품별 데이터를 비교해 긴 설명이 모바일 구매 버튼을 아래로 밀어낸 것을 발견했다고 서술했다.",
+      "action": "상품별 분석·모바일 확인 후 설명 위치 변경",
+      "cost": "미확인",
+      "unknown": "댓글 사례·작성자 신원 미확인; 분석 도구 언급의 홍보 가능성, 개선 효과 미측정",
+      "url": "https://www.reddit.com/r/ecommerce/comments/1xcbknb/",
+      "source": "Reddit r/ecommerce · What convinced you to change your product page? · 댓글",
+      "date": "화면 상대 표기 · 정확 일자 미확인",
+      "access": "2026-12-27",
+      "region": "해외",
+      "level": "보조 · 댓글 경험",
+      "payment": "구매 의사 미확인",
+      "score": null
+    }
+  ],
+  "screening": [
+    {
+      "url": "https://www.reddit.com/r/smallbusiness/comments/1pnf0ss/",
+      "status": "제외",
+      "reason": "특정 전략 대행사 링크가 포함되어 홍보 가능성, 핵심 근거에서 제외"
+    },
+    {
+      "url": "https://www.reddit.com/r/ecommerce/comments/1iwlf5k/",
+      "status": "제외",
+      "reason": "타 상품 리뷰 사용 맥락과 일반 드롭시핑 첫 테스트; 기존 핵심 사례보다 타겟 적합성이 낮음"
+    },
+    {
+      "url": "https://www.i-boss.co.kr/ab-74668-5408",
+      "status": "보조 검색만",
+      "reason": "공급자 칼럼, 고객 직접 경험으로 집계하지 않음"
+    },
+    {
+      "url": "https://community.shopify.com/t/628486",
+      "status": "기존 조사 재사용",
+      "reason": "이번 웹 도구 재열람 실패, 12월 26일 저장 근거 이용"
+    }
+  ]
+}
