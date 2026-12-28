@@ -103,9 +103,9 @@ function updateChapter(){let active=sections[0];for(const s of sections){if(s.ge
 window.addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(()=>{updateChapter();frame=0})},{passive:true});updateChapter();
 let space=false;const canvases=[...document.querySelectorAll('.canvas')];let hovered=null;let stopDrag=()=>{};
 function isInput(el){return el?.matches('input,textarea,select,[contenteditable=true]')}
-window.addEventListener('keydown',event=>{if(event.code==='Space'&&!isInput(event.target)&&!event.target.closest('button,summary,a')&&(hovered||document.activeElement?.classList.contains('canvas'))){event.preventDefault();space=true;canvases.forEach(c=>c.classList.add('pan-ready'))}});
+window.addEventListener('keydown',event=>{if(event.code!=='Space'||isInput(event.target))return;const canvas=hovered?.isConnected&&hovered.getClientRects().length?hovered:document.activeElement?.classList.contains('canvas')?document.activeElement:null;if(!canvas)return;event.preventDefault();event.stopImmediatePropagation();space=true;canvas.focus({preventScroll:true});canvases.forEach(c=>c.classList.toggle('pan-ready',c===canvas));},true);
 function clearPan(){space=false;stopDrag();canvases.forEach(c=>c.classList.remove('pan-ready'))}
-window.addEventListener('keyup',event=>{if(event.code==='Space')clearPan()});window.addEventListener('blur',clearPan);
+window.addEventListener('keyup',event=>{if(event.code==='Space'&&space){event.preventDefault();event.stopImmediatePropagation();clearPan()}},true);window.addEventListener('blur',clearPan);
 document.querySelectorAll('.flow').forEach(flow=>{
  const panel=flow.querySelector('.diagram-panel'),list=flow.querySelector('.list-panel'),canvas=flow.querySelector('.canvas'),svg=canvas.querySelector('svg');
  let width=svg.viewBox.baseVal.width,height=svg.viewBox.baseVal.height;let scale=1;let dragging=false;let pointer;
@@ -147,8 +147,8 @@ function restoreChart(){if(!screenFlow)return;screenFlow.classList.remove('viewe
 function showChart(flow,key){restoreChart();screenFlow=flow;screenAnchor=document.createComment('chart-original-position');flow.replaceWith(screenAnchor);viewerBody.append(flow);flow.classList.add('viewer-chart');flow.querySelector('[data-fullscreen]').textContent='전체화면 닫기 ×';viewerNav.querySelectorAll('[data-category]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.category===(flow.id==='flow-master'?masterCategory():key))));requestAnimationFrame(()=>flow.querySelector('[data-zoom=reset]').click());}
 viewerNav.querySelectorAll('[data-category]').forEach(b=>b.addEventListener('click',()=>{if(screenFlow!==chartSources.get('master'))showChart(chartSources.get('master'),'master');selectMasterCategory(b.dataset.category);}));
 viewerClose.addEventListener('click',()=>screenDialog.close());
-screenDialog.addEventListener('close',()=>{restoreChart();screenFocus?.focus({preventScroll:true});});
-document.querySelectorAll('[data-fullscreen]').forEach(button=>button.addEventListener('click',()=>{if(screenDialog.open){screenDialog.close();return;}screenFocus=button;const flow=button.closest('.flow');const key=flow.id==='flow-master'?'master':flow.id.replace(/^hub-/,'');showChart(flow,key);screenDialog.showModal();requestAnimationFrame(()=>flow.querySelector('[data-zoom=reset]').click());}));
+screenDialog.addEventListener('close',()=>{clearPan();hovered=null;restoreChart();screenFocus?.focus({preventScroll:true});});
+document.querySelectorAll('[data-fullscreen]').forEach(button=>button.addEventListener('click',()=>{if(screenDialog.open){screenDialog.close();return;}screenFocus=button;const flow=button.closest('.flow');const key=flow.id==='flow-master'?'master':flow.id.replace(/^hub-/,'');showChart(flow,key);screenDialog.showModal();requestAnimationFrame(()=>{flow.querySelector('[data-zoom=reset]').click();flow.querySelector('.canvas').focus({preventScroll:true});});}));
 
 (()=>{const flow=document.querySelector('#flow-master'),role=flow.querySelector('[data-node-role]'),service=flow.querySelector('[data-node-service]'),nodes=[...flow.querySelectorAll('.filter-node')],edges=[...flow.querySelectorAll('path.edge')],svg=flow.querySelector('svg');
 const defs=svg.querySelector('defs'),original=defs.querySelector('marker');for(const [name,color] of [['active','#69851c'],['muted','#d9ddd4']]){const marker=original.cloneNode(true);marker.id='master-arrow-'+name;marker.querySelector('path').setAttribute('stroke',color);defs.append(marker)}
